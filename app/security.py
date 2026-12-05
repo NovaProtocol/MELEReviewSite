@@ -67,7 +67,7 @@ def verify_password(password: str, stored: str | None) -> bool:
             p=int(p_raw),
             dklen=len(_unb64(hash_raw)),
         )
-    except ValueError, TypeError:
+    except (ValueError, TypeError):
         return False
     return hmac.compare_digest(derived, _unb64(hash_raw))
 
@@ -102,7 +102,7 @@ def read_session_token(token: str | None, secret: str | None = None) -> int | No
             issuer=ISS,
         )
         return int(data["user_id"])
-    except jwt.InvalidTokenError, KeyError, TypeError, ValueError:
+    except (jwt.InvalidTokenError, KeyError, TypeError, ValueError):
         return None
 
 

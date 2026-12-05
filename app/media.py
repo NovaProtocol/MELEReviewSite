@@ -147,7 +147,7 @@ def dimensions(raw: bytes) -> tuple[int, int] | None:
                 if length < 2:
                     return None
                 index += 2 + length
-    except IndexError, ValueError:
+    except (IndexError, ValueError):
         return None
     return None
 

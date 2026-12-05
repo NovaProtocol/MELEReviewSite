@@ -2,28 +2,14 @@
 
 from __future__ import annotations
 
-import importlib.util
-from pathlib import Path
-from typing import Any
-
 import pytest
 from fastapi import FastAPI
 from fastapi.responses import PlainTextResponse
 from fastapi.testclient import TestClient
 
-ROOT = Path(__file__).resolve().parent.parent
+from cache_policy import DOCS as DOCS_POLICY, CacheControlMiddleware, is_debug_deployment
+
 UPSTREAM_CACHE = "public, max-age=300"
-
-
-def load_cache() -> Any:
-    spec = importlib.util.spec_from_file_location("melereview_cache", ROOT / "app/cache.py")
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-CACHE = load_cache()
 
 
 def build(is_debug: bool, headers: dict[str, str] | None = None) -> FastAPI:
@@ -33,7 +19,7 @@ def build(is_debug: bool, headers: dict[str, str] | None = None) -> FastAPI:
     async def _route() -> PlainTextResponse:
         return PlainTextResponse("ok", headers=dict(headers or {}))
 
-    app.add_middleware(CACHE.CacheControlMiddleware, is_debug=is_debug)
+    app.add_middleware(CacheControlMiddleware, is_debug=is_debug)
     return app
 
 
@@ -57,7 +43,7 @@ def test_a_static_path_is_public_in_production():
     async def _static() -> PlainTextResponse:
         return PlainTextResponse("body{}", media_type="text/css")
 
-    app.add_middleware(CACHE.CacheControlMiddleware, is_debug=False)
+    app.add_middleware(CacheControlMiddleware, is_debug=False)
     with TestClient(app) as client:
         response = client.get("/static/app.css")
     assert response.headers["Cache-Control"] == "public, max-age=86400"
@@ -71,7 +57,7 @@ def test_per_visitor_paths_are_private_and_uncacheable_in_production(path):
     async def _route() -> PlainTextResponse:
         return PlainTextResponse("x")
 
-    app.add_middleware(CACHE.CacheControlMiddleware, is_debug=False)
+    app.add_middleware(CacheControlMiddleware, is_debug=False)
     with TestClient(app) as client:
         response = client.get(path)
     assert response.headers["Cache-Control"] == "private, no-store"
@@ -84,7 +70,7 @@ def test_health_keeps_a_public_lifespan_in_production():
     async def _health() -> PlainTextResponse:
         return PlainTextResponse("ok")
 
-    app.add_middleware(CACHE.CacheControlMiddleware, is_debug=False)
+    app.add_middleware(CacheControlMiddleware, is_debug=False)
     with TestClient(app) as client:
         response = client.get("/health")
     assert response.headers["Cache-Control"] == "public, max-age=3600"
@@ -92,10 +78,10 @@ def test_health_keeps_a_public_lifespan_in_production():
 
 def test_is_debug_deployment_treats_an_absent_value_as_production(monkeypatch):
     monkeypatch.delenv("DEPLOYMENT_TYPE", raising=False)
-    assert CACHE.is_debug_deployment() is False
+    assert is_debug_deployment() is False
     monkeypatch.setenv("DEPLOYMENT_TYPE", "debug")
-    assert CACHE.is_debug_deployment() is True
+    assert is_debug_deployment() is True
     monkeypatch.setenv("DEPLOYMENT_TYPE", "DEBUG")
-    assert CACHE.is_debug_deployment() is True
+    assert is_debug_deployment() is True
     monkeypatch.setenv("DEPLOYMENT_TYPE", "production")
-    assert CACHE.is_debug_deployment() is False
+    assert is_debug_deployment() is False
