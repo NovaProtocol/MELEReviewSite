@@ -813,8 +813,8 @@ function CycleChart({ data }: { data: CycleData }) {
         {data.dome && (
           <path
             d={path(
-              [...data.dome.liquid_x, ...data.dome.vapor_x.slice().reverse()],
-              [...data.dome.liquid_y, ...data.dome.vapor_y.slice().reverse()]
+              [...data.dome.liquid_x, ...data.dome.vapor_x.toReversed()],
+              [...data.dome.liquid_y, ...data.dome.vapor_y.toReversed()]
             )}
             className="chart__dome"
           />

@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!term) return true;
       return (tool.name + " " + tool.keywords + " " + tool.group).toLowerCase().includes(term);
     });
-    list.innerHTML = "";
+    list.replaceChildren();
     if (!matches.length) {
       const empty = document.createElement("li");
       empty.className = "rail-none";

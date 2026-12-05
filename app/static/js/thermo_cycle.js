@@ -227,7 +227,7 @@ async function calculate() {
       setStatus("", false);
     } else {
       Plotly.purge(document.getElementById("diagram"));
-      document.querySelector("#state-table tbody").innerHTML = "";
+      document.querySelector("#state-table tbody").replaceChildren();
       const reasons = (data.missing || []).map(m => PARAM_LABELS[m] || m).join(", ");
       setStatus("Enter the required inputs: " + reasons, true);
     }

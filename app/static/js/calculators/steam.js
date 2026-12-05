@@ -55,7 +55,7 @@ const RESULT_ROWS = [
 
 function showResult(state) {
   const host = document.getElementById("s-result");
-  host.innerHTML = "";
+  host.replaceChildren();
   host.hidden = false;
 
   const phase = el("p", "steam-phase", state.phase || "");
@@ -87,7 +87,7 @@ function drawChart(point) {
   const width = 320;
   const height = 230;
   const pad = { left: 40, right: 10, top: 12, bottom: 28 };
-  svg.innerHTML = "";
+  svg.replaceChildren();
   if (!dome || !dome[kind]) return;
 
   const series = dome[kind];
@@ -202,7 +202,7 @@ const COLUMNS = [
 
 function showTable(rows, basis) {
   const table = document.getElementById("t-table");
-  table.innerHTML = "";
+  table.replaceChildren();
   const head = document.createElement("thead");
   const headRow = document.createElement("tr");
   for (const [, label] of COLUMNS) headRow.appendChild(el("th", null, label));

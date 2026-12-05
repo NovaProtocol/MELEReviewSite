@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MELE Review</title>
-    <script>
+    <meta name="color-scheme" content="light dark" />
+<script>
       /* The theme is chosen once for the whole site and stored under one key; the
          workspace must open in the same one rather than flashing its own. */
       (function () {
@@ -15,6 +16,7 @@
             ? "light"
             : "dark");
         document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme;
       })();
     </script>
   </head>

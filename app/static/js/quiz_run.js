@@ -109,7 +109,7 @@ function showScorecard(first) {
 function renderBoard(rows, isPublic) {
   const board = $("landing-board");
   const note = $("landing-board-note");
-  board.innerHTML = "";
+  board.replaceChildren();
   if (!isPublic) {
     note.hidden = false;
     board.hidden = true;
@@ -158,7 +158,7 @@ function renderQuestion() {
   const host = $("run-question");
   const question = state.questions[state.index];
   if (!question) return;
-  host.innerHTML = "";
+  host.replaceChildren();
 
   const meta = document.createElement("p");
   meta.className = "quiz-question__meta";
@@ -204,7 +204,7 @@ function renderQuestion() {
 
 function renderSheet() {
   const list = $("run-sheet");
-  list.innerHTML = "";
+  list.replaceChildren();
   state.questions.forEach((question, index) => {
     const row = document.createElement("li");
     row.className = "sheet-row" + (index === state.index ? " is-current" : "");
@@ -374,7 +374,7 @@ function showResult(result, forced) {
   $("result-practice").hidden = state.practice || Boolean(state.quiz.locked);
 
   const review = $("result-review");
-  review.innerHTML = "";
+  review.replaceChildren();
   for (const question of state.questions) {
     const chosen = state.answers[question.id];
     const entry = (result.results || []).find((item) => item.question_id === question.id);

@@ -264,7 +264,7 @@ export function Scientific() {
             setSolved(null);
           }}
           onKeyDown={(event) => {
-            if (event.key === "Enter") commit();
+            if (event.key === "Enter" && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) commit();
           }}
           spellCheck={false}
           aria-label="Expression"
@@ -369,8 +369,7 @@ export function Scientific() {
                 solution.add(
                   "**Calculator history**\n\n" +
                     history
-                      .slice()
-                      .reverse()
+                      .toReversed()
                       .map((entry) => `- $${tex(entry.expression)} = ${entry.result}$`)
                       .join("\n")
                 )

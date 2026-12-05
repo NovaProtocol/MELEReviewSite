@@ -5,6 +5,7 @@
    page is a workspace. What they share is this header, the rail when they need
    one, and the token set. */
 
+import { useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { bootstrap } from "./tools";
 
@@ -64,7 +65,32 @@ export function RailButton({
   );
 }
 
+const THEME_KEY = "ui-theme";
+
+/* The system's current preference, resolved, for the tabs that have no stored choice. */
+function systemTheme(): "light" | "dark" {
+  return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+/* `data-theme` drives the CSS, the meta element drives the browser's own chrome
+   (scrollbars, form controls); both have to move together. */
+function applyTheme(theme: string) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
+}
+
 export function ThemeToggle() {
+  /* A second tab toggles the same key. Follow it rather than leaving the two
+     tabs disagreeing about the theme until the next reload. */
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key !== THEME_KEY) return;
+      applyTheme(event.newValue ?? systemTheme());
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
   return (
     <button
       type="button"
@@ -74,8 +100,12 @@ export function ThemeToggle() {
       onClick={() => {
         const next =
           document.documentElement.dataset.theme === "light" ? "dark" : "light";
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem("ui-theme", next);
+        /* Toggling back onto the system's own value is the reader giving up the
+           override, so stop pinning it: a stored value would freeze the site
+           against the system changing later in the day. */
+        if (next === systemTheme()) localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
       }}
     >
       <Icon name="sun" size={16} />
