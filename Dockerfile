@@ -26,6 +26,7 @@ COPY --from=builder /install /usr/local
 COPY app/ ./app/
 COPY --from=client /app/static/app ./app/static/app
 COPY mysql/ ./mysql/
+COPY cache_policy.py ./
 COPY wsgi.py ./
 
 RUN python3 -m compileall -q /app 2>/dev/null || true

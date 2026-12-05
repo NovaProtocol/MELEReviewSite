@@ -37,7 +37,7 @@ def assets() -> dict[str, str]:
     """The entry bundle and its stylesheet, by their built names."""
     try:
         manifest = json.loads(MANIFEST.read_text())
-    except OSError, ValueError:
+    except (OSError, ValueError):
         return {"js": "", "css": ""}
     entry = manifest.get("index.html") or next(
         (item for item in manifest.values() if item.get("isEntry")), {}

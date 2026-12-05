@@ -41,7 +41,7 @@ def normalise(raw: bytes, max_edge: int) -> tuple[bytes, str, str, int, int]:
     try:
         image = Image.open(io.BytesIO(raw))
         image.load()
-    except UnidentifiedImageError, OSError:
+    except (UnidentifiedImageError, OSError):
         # Not something Pillow understands; the caller's magic-byte check already
         # decided it is an image, so pass it through rather than fail the upload.
         return raw, "", "", 0, 0

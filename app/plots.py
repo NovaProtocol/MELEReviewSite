@@ -56,7 +56,7 @@ def _render_cached(payload: str) -> tuple[str, str]:
             numbers.append(
                 [float("nan") if value is None else float(value) for value in item.get("y") or []]
             )
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             return "", "plot: y values must be numbers"
     if not numbers or not numbers[0]:
         return "", "plot: a series needs at least one point"
@@ -68,7 +68,7 @@ def _render_cached(payload: str) -> tuple[str, str]:
     if raw_x:
         try:
             xs = [float(value) for value in raw_x]
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             if spec["type"] != "bar":
                 return "", "plot: x values must be numbers for a line or scatter"
             labels = [str(value) for value in raw_x]
@@ -87,7 +87,7 @@ def _render_cached(payload: str) -> tuple[str, str]:
         if own_x:
             try:
                 positions = [float(value) for value in own_x]
-            except TypeError, ValueError:
+            except (TypeError, ValueError):
                 return "", "plot: series x values must be numbers"
             if len(positions) != len(values):
                 return "", "plot: a series x and y must be the same length"
