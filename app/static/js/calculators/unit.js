@@ -12,7 +12,7 @@ const fromSel = document.getElementById("u-from");
 const toSel = document.getElementById("u-to");
 Object.keys(CATS).forEach(c => catSel.add(new Option(c, c)));
 function fill() {
-  fromSel.innerHTML = ""; toSel.innerHTML = "";
+  fromSel.replaceChildren(); toSel.replaceChildren();
   Object.keys(CATS[catSel.value]).forEach(u => {
     fromSel.add(new Option(u, u)); toSel.add(new Option(u, u));
   });

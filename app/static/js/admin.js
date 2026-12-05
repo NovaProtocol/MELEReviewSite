@@ -293,7 +293,7 @@ async function loadReports() {
     return;
   }
 
-  list.innerHTML = "";
+  list.replaceChildren();
   for (const item of reports) {
     const row = document.createElement("li");
     row.innerHTML =
@@ -371,7 +371,7 @@ function wireQuestionList() {
   async function renderTags() {
     try {
       const tags = await J.apiJson("/api/tags?counts=true");
-      tagHost.innerHTML = "";
+      tagHost.replaceChildren();
       for (const tag of tags) {
         const button = document.createElement("button");
         button.type = "button";
@@ -405,7 +405,7 @@ function wireQuestionList() {
       const data = await J.apiJson(`/api/admin/questions?${params}`);
       if (mine !== requestId) return;  // a later keystroke already won
       const body = table.querySelector("tbody");
-      body.innerHTML = "";
+      body.replaceChildren();
       if (count) {
         const filtered = subject.value || topic.value || search.value.trim() || activeTags.size;
         count.textContent =

@@ -330,7 +330,7 @@ function renderSolutions() {
   const grid = document.getElementById("solution-grid");
   const empty = document.getElementById("solution-empty");
   if (!grid) return;
-  grid.innerHTML = "";
+  grid.replaceChildren();
   const solutions = ordered(question.solutions || []);
   empty.hidden = solutions.length > 0;
   for (const solution of solutions) grid.appendChild(solutionCard(solution, load));
@@ -677,7 +677,7 @@ async function load() {
   if (!list) return;
   try {
     question = await apiJson(`/api/questions/${list.dataset.question}`);
-    list.innerHTML = "";
+    list.replaceChildren();
     list.appendChild(
       card(question, {
         canModerate: list.dataset.canModerate === "1",

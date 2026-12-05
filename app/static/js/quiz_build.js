@@ -137,6 +137,11 @@ document.addEventListener("DOMContentLoaded", () => {
   $("quiz-bulk-count").addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
+      // An IME uses Enter to confirm a candidate. Acting on it here
+      // submits half-composed text (Safari needs the keyCode check).
+      if (event.isComposing || event.keyCode === 229) {
+        return;
+      }
       applyToTicked();
     }
   });

@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   {% if bundle.css %}<link rel="stylesheet" href="/static/app/{{ bundle.css }}">{% endif %}
-  <script>
+  <meta name="color-scheme" content="light dark" />
+<script>
     /* The theme is chosen once for the whole site and stored under one key; the
        workspace must open in the same one rather than flashing its own. */
     (function () {
@@ -22,6 +23,7 @@
           ? "light"
           : "dark");
       document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = theme;
     })();
   </script>
 </head>

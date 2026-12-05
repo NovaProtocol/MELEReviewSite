@@ -69,7 +69,7 @@ async function load() {
   list.innerHTML = '<p class="muted">Loading questions...</p>';
   try {
     const questions = await apiJson(`/api/topics/${topicId}/questions?${params}`);
-    list.innerHTML = "";
+    list.replaceChildren();
     const count = document.getElementById("q-count");
     if (count) {
       count.textContent = `${questions.length} question${questions.length === 1 ? "" : "s"}`;

@@ -242,7 +242,8 @@ export function QuestionEditor({ questionId, onDone }: QuestionEditorProps) {
           placeholder="add a tag and press Enter"
           onChange={(event) => setTagText(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Enter") {
+            // An IME confirms a candidate with Enter; do not act on that keystroke.
+            if (event.key === "Enter" && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
               event.preventDefault();
               addTag();
             }

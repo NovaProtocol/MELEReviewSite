@@ -36,7 +36,7 @@ function wireTagPicker() {
     raw.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   function render() {
-    chosen.innerHTML = "";
+    chosen.replaceChildren();
     for (const name of [...selected].sort()) {
       const pill = document.createElement("span");
       pill.className = "tag-pill tag-pill--sm";
@@ -56,7 +56,7 @@ function wireTagPicker() {
     const matches = known.filter(
       (name) => !selected.has(name) && (!term || name.includes(term))
     );
-    suggest.innerHTML = "";
+    suggest.replaceChildren();
     suggest.hidden = !matches.length;
     for (const name of matches.slice(0, 24)) {
       const pill = document.createElement("button");
@@ -85,6 +85,11 @@ function wireTagPicker() {
   field.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === ",") {
       event.preventDefault();
+      // An IME uses Enter to confirm a candidate. Acting on it here
+      // submits half-composed text (Safari needs the keyCode check).
+      if (event.isComposing || event.keyCode === 229) {
+        return;
+      }
       addFromField();
     }
     if (event.key === "Backspace" && !field.value && selected.size) {

@@ -294,7 +294,7 @@ function create(root) {
   function previewMath() {
     mathError.hidden = true;
     const tex = mathSource.value.trim();
-    mathPreview.innerHTML = "";
+    mathPreview.replaceChildren();
     if (!tex) return;
     if (!window.katex) {
       mathPreview.textContent = tex;

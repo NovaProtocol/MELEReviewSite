@@ -609,19 +609,27 @@ select, input {
 .landing__auth {
   animation: landing-rise 520ms var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1)) both;
 }
-/* Staggered, so the page assembles rather than appearing all at once. */
-.landing__hero > :nth-child(1) { animation-delay: 40ms; }
-.landing__hero > :nth-child(2) { animation-delay: 100ms; }
-.landing__hero > :nth-child(3) { animation-delay: 160ms; }
-.landing__hero > :nth-child(4) { animation-delay: 240ms; }
-.landing__hero > :nth-child(5) { animation-delay: 320ms; }
+/* Staggered, so the page assembles rather than appearing all at once. Each child's
+   delay follows its own position in the parent, so a new one needs no new rule. */
+@supports (animation-delay: calc(sibling-index() * 1ms)) {
+  .landing__hero > * { animation-delay: calc(sibling-index() * 60ms); }
+  .landing__subject { animation-delay: calc(320ms + sibling-index() * 60ms); }
+}
+/* Browsers without sibling-index() keep the hand-written steps. */
+@supports not (animation-delay: calc(sibling-index() * 1ms)) {
+  .landing__hero > :nth-child(1) { animation-delay: 40ms; }
+  .landing__hero > :nth-child(2) { animation-delay: 100ms; }
+  .landing__hero > :nth-child(3) { animation-delay: 160ms; }
+  .landing__hero > :nth-child(4) { animation-delay: 240ms; }
+  .landing__hero > :nth-child(5) { animation-delay: 320ms; }
+  .landing__subject:nth-child(1) { animation-delay: 380ms; }
+  .landing__subject:nth-child(2) { animation-delay: 440ms; }
+  .landing__subject:nth-child(3) { animation-delay: 500ms; }
+}
 .landing__auth { animation: landing-grow 560ms var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1)) 180ms both; }
 .landing__subject {
   animation: landing-fade 480ms var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1)) both;
 }
-.landing__subject:nth-child(1) { animation-delay: 380ms; }
-.landing__subject:nth-child(2) { animation-delay: 440ms; }
-.landing__subject:nth-child(3) { animation-delay: 500ms; }
 
 /* The subjects lift a little on hover; the only motion that repeats on interaction. */
 .landing__subject { transition: transform var(--duration, 160ms) var(--ease), border-color var(--duration, 160ms) var(--ease); }
