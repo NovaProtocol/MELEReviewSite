@@ -690,7 +690,7 @@ def _compile(equation: str):
     def evaluate(values: dict[str, float]) -> float:
         scope = dict(allowed)
         scope.update(values)
-        return eval(code, {"__builtins__": {}}, scope)
+        return float(eval(code, {"__builtins__": {}}, scope))
 
     return evaluate, names
 
@@ -709,7 +709,7 @@ def solve(equation: str, known: dict[str, float], unknown: str) -> float:
     def f(value: float) -> float:
         trial = dict(known)
         trial[unknown] = value
-        return evaluate(trial)
+        return float(evaluate(trial))
 
     # Engineering laws are written in magnitudes: a speed is 14 m/s, not -14 m/s.
     # The search runs over positive values first, and only tries negatives when that

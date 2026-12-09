@@ -19,6 +19,8 @@ Four numbers, and the definition of each:
 
 from __future__ import annotations
 
+from typing import Any
+
 from sqlalchemy import Integer, case, cast, delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -153,7 +155,7 @@ async def topic_mastery(db: AsyncSession, user_id: int) -> dict:
         )
     ).all()
 
-    topics = []
+    topics: list[dict[str, Any]] = []
     subjects: dict[str, dict] = {}
     for topic_id, topic, subject, answered, solved, first_correct in rows:
         answered = int(answered)
@@ -182,7 +184,7 @@ async def topic_mastery(db: AsyncSession, user_id: int) -> dict:
             round(100 * bucket["first_correct"] / answered) if answered else 0
         )
 
-    topics.sort(key=lambda item: (item["subject"], -item["answered"]))
+    topics.sort(key=lambda item: (str(item["subject"]), -item["answered"]))
     return {
         "topics": topics,
         "subjects": sorted(subjects.values(), key=lambda item: item["subject"]),

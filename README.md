@@ -3,8 +3,8 @@
 A board-exam reviewer for the Philippine mechanical engineering licensure exam, built around a
 shared question bank and an invitation chain instead of open sign-ups.
 
-**Stack:** Python 3.14, FastAPI, Granian, MySQL 8.4, Caddy, Jinja2, Tailwind
-**Docs:** MkDocs site at `/documentation/`
+Stack: Python 3.14, FastAPI, Granian, MySQL 8.4, Caddy, Jinja2, Tailwind. Docs: the MkDocs site at
+`/documentation/`.
 
 ## What it does
 
@@ -61,17 +61,15 @@ Banning an account walks `invited_by_user_id` downward with one recursive query 
 account beneath it, then cancels every unused code in that subtree. The confirmation dialog states
 how many accounts will be revoked and how much content will stop appearing before anything happens.
 
-Revoked is not the same as banned. A banned member is told they were banned; a revoked member is
-told whose action removed their access and that they need a new invitation. Either way the content
-stays in the database. Visibility is decided by two conditions in one place, so a ban writes only
+A banned member is told they were banned. A revoked member is told whose action removed their
+access and that they need a new invitation. Either way the content stays in the database. Visibility is decided by two conditions in one place, so a ban writes only
 to `users` and `invites` and reversing it needs no data migration:
 
 ```
 a question is public when  is_hidden = 0  and  its author's status = 'active'
 ```
 
-`Revoke invitations` runs the same cascade from an account that keeps its own access, which is the
-response to a compromised account that invited people it should not have.
+`Revoke invitations` runs the same cascade from an account that keeps its own access.
 
 ## Quick Start
 
@@ -114,10 +112,9 @@ administrator from `ADMIN_USER` and `ADMIN_PASS`.
 | `MAX_OPEN_INVITES` | no | `5` unused codes per member |
 | `COOKIE_SECURE` | no | Derived from `DEPLOYMENT_TYPE`; set `false` for production over plain HTTP |
 
-`ADMIN_PASS` is the environment's on every start, and it is the *only* place the administrator
-password exists: the users table stores `NULL` for that account, so a database dump contains no
-usable administrator credential. The app refuses to change it (409, pointing at the variable), and a
-hash written into the table by hand is ignored at sign-in.
+The administrator password exists only in `ADMIN_PASS`; the users table stores `NULL` for that
+account, so a database dump carries no usable administrator credential. The app refuses to change it
+(409, pointing at the variable).
 
 ## Auth
 

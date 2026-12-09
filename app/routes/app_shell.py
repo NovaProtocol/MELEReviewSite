@@ -39,7 +39,7 @@ def assets() -> dict[str, str]:
         manifest = json.loads(MANIFEST.read_text())
     except (OSError, ValueError):
         return {"js": "", "css": ""}
-    entry = manifest.get("index.html") or next(
+    entry: dict = manifest.get("index.html") or next(
         (item for item in manifest.values() if item.get("isEntry")), {}
     )
     return {"js": entry.get("file", ""), "css": (entry.get("css") or [""])[0]}

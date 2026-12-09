@@ -41,7 +41,11 @@ def tidy(text: str) -> str:
         if skipping:
             if not line.strip():
                 skipping = False
-            elif line.lstrip().startswith(("-", "*", "+")) or line.startswith(" ") or line.startswith("\t"):
+            elif (
+                line.lstrip().startswith(("-", "*", "+"))
+                or line.startswith(" ")
+                or line.startswith("\t")
+            ):
                 continue
             else:
                 skipping = False

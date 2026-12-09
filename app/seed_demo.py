@@ -146,7 +146,7 @@ def _computation(rng: random.Random, topic: str) -> tuple[str, list[str], str, s
     correct = f"{answer} {unit}".strip()
 
     spread = max(abs(float(answer)) * 0.12, 1.0)
-    wrong = []
+    wrong: list[str] = []
     while len(wrong) < 3:
         offset = round(rng.uniform(0.4, 1.4) * spread, 2)
         candidate = round(answer + rng.choice((-1, 1)) * offset, 2)
@@ -201,7 +201,7 @@ async def clear(factory) -> tuple[dict, int | None]:
 
 async def seed(factory, author_id: int) -> dict:
     rng = random.Random(SEED)
-    written = {}
+    written: dict[str, int] = {}
     async with factory() as db:
         subjects = (
             (await db.execute(select(Subject).order_by(Subject.display_order, Subject.name)))

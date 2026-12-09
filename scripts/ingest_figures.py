@@ -167,7 +167,7 @@ def draw(spec: dict, destination: Path) -> bool:
         ax.set_xticks([])
         for spine in ax.spines.values():
             spine.set_visible(False)
-        for position, value in zip(positions, values):
+        for position, value in zip(positions, values, strict=True):
             ax.text(
                 value,
                 position,
@@ -197,7 +197,7 @@ def draw(spec: dict, destination: Path) -> bool:
             return x
 
         layout(spec["root"], 0)
-        for node, _depth in [(n, 0) for n in [spec["root"]]]:
+        for _node, _depth in [(n, 0) for n in [spec["root"]]]:
             pass
 
         def edges(node):
@@ -402,7 +402,7 @@ def main() -> int:
 
     drawn_count = 0
     with ThreadPoolExecutor(max_workers=max(args.workers, 1)) as pool:
-        for done, (page, url, note) in enumerate(pool.map(work, targets), start=1):
+        for done, (_page, url, _note) in enumerate(pool.map(work, targets), start=1):
             if url:
                 drawn_count += 1
             if done % 10 == 0 or done == len(targets):

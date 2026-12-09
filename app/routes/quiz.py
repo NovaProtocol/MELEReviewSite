@@ -62,7 +62,7 @@ class RandomRequest(BaseModel):
 
 def _settings(quiz) -> dict:
     try:
-        return json.loads(quiz.settings or "{}")
+        return dict(json.loads(quiz.settings or "{}"))
     except ValueError:
         return {}
 

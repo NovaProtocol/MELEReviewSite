@@ -192,7 +192,7 @@ async def cycle_chart(
     if not result.solved:
         raise HTTPException(status_code=422, detail="; ".join(result.missing))
 
-    svg = await asyncio.to_thread(plot.svg, result, axes[0], axes[1])
+    svg = await asyncio.to_thread(plot.svg, result, str(axes[0]), str(axes[1]))
     return Response(
         content=svg,
         media_type="image/svg+xml",

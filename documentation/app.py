@@ -6,7 +6,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import FileResponse, JSONResponse
 
-from cache_policy import DOCS as DOCS_POLICY, CacheControlMiddleware
+from cache_policy import DOCS as DOCS_POLICY
+from cache_policy import CacheControlMiddleware
 
 SITE_DIR = Path(__file__).resolve().parent / "site"
 

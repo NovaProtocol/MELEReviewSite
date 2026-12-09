@@ -87,7 +87,7 @@ def split_header(text: str) -> tuple[str, str, str]:
     # The model quotes the running header, so strip the numbering off it: the
     # chapter name is what gets matched against a topic.
     stripped = re.sub(r"^chapter\s*\d+\s*[\u2013\u2014:-]\s*", "", chapter, flags=re.I)
-    chapter = stripped.strip(" -–—:") or chapter
+    chapter = stripped.strip(" -\u2013\u2014:") or chapter
     page = "" if "illegible" in page.lower() else page
     return chapter, page, "\n".join(body).strip()
 
@@ -285,7 +285,7 @@ def main() -> int:
     spans: dict[str, dict[str, list[int]]] = {}
     current: tuple[str, str] = ("Front matter", "front matter")
     for index in sorted(results):
-        chapter, page, body = split_header(results[index])
+        chapter, _page, body = split_header(results[index])
         resolved = match_topic(chapter, topics)
         if resolved:
             current = (chapter, resolved)
@@ -323,7 +323,7 @@ def main() -> int:
         pages_used = (spans.get(key) or {}).get("pdf") or []
         if pages_used:
             first = max(min(pages_used) - offset, 1)
-            where = f"pages {first}–{max(pages_used) - offset}"
+            where = f"pages {first}-{max(pages_used) - offset}"
         else:
             where = "page range unknown"
         reference = "*Prime's Mechanical Engineering Pocket Reference Manual* — " + where

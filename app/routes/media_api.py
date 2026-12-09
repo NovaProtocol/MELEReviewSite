@@ -49,7 +49,11 @@ async def upload_media(
     content_type, extension = detected
 
     # Shrunk and re-encoded here, which also drops the EXIF a phone photo carries.
-    raw, prepared_type, prepared_ext, width, height = images.normalise(raw, config.MEDIA_MAX_EDGE)
+    raw, prepared_type, prepared_ext, measured_w, measured_h = images.normalise(
+        raw, config.MEDIA_MAX_EDGE
+    )
+    width: int | None = measured_w
+    height: int | None = measured_h
     if prepared_type:
         content_type, extension = prepared_type, prepared_ext
 

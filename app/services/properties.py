@@ -22,7 +22,7 @@ def saturation_pressure_pa(temperature_c: float) -> float:
     """Saturation pressure of water vapour."""
     kelvin = max(temperature_c + 273.15, 273.16)
     state = IAPWS97(T=kelvin, x=0)
-    return state.P * 1e6
+    return float(state.P) * 1e6
 
 
 def psychrometric(

@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.responses import PlainTextResponse
 from fastapi.testclient import TestClient
 
-from cache_policy import DOCS as DOCS_POLICY, CacheControlMiddleware, is_debug_deployment
+from cache_policy import CacheControlMiddleware, is_debug_deployment
 
 UPSTREAM_CACHE = "public, max-age=300"
 

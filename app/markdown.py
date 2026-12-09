@@ -93,7 +93,7 @@ def _inline(text: str) -> str:
     text = re.sub(r"(?<![$\\])\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\$)", stash_inline_math, text)
     text = html.escape(text)
 
-    def image(match: re.Match) -> str:
+    def image(match: re.Match[str]) -> str:
         alt = match.group(1)
         url = _safe_url(match.group(2), image=True)
         if url is None:
@@ -102,7 +102,7 @@ def _inline(text: str) -> str:
 
     text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image, text)
 
-    def link(match: re.Match) -> str:
+    def link(match: re.Match[str]) -> str:
         label, url = match.group(1), _safe_url(match.group(2), image=False)
         if url is None:
             return match.group(1)

@@ -420,7 +420,7 @@ async def clear_attempt(db: AsyncSession, quiz: Quiz, user_id: int) -> int:
         )
     )
     await db.commit()
-    return result.rowcount or 0
+    return int(getattr(result, "rowcount", 0) or 0)
 
 
 async def sweep(db: AsyncSession, now: dt.datetime | None = None) -> dict:
@@ -440,7 +440,10 @@ async def sweep(db: AsyncSession, now: dt.datetime | None = None) -> dict:
     for quiz in rows:
         quiz.is_private = True
     await db.commit()
-    return {"practice_removed": expired.rowcount or 0, "privatised": len(rows)}
+    return {
+        "practice_removed": int(getattr(expired, "rowcount", 0) or 0),
+        "privatised": len(rows),
+    }
 
 
 async def listing(db: AsyncSession, viewer: User, scope: str = "all") -> list[dict]:
