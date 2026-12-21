@@ -38,8 +38,8 @@ PROMPT = """You are improving a mechanical engineering reference page for learne
 The page currently shows a picture of one of its figures. Decide how that figure is
 best presented on a web page, and return ONE JSON object, nothing else.
 
-If the figure is a CHART -- axes, curves, lines, bars, a property diagram (PV, TS,
-P-h, stress-strain, efficiency curves) -- give its shape as numbers you can read from
+If the figure is a CHART (axes, curves, lines, bars, a property diagram such as PV, TS,
+P-h, stress-strain or efficiency curves), give its shape as numbers you can read from
 the page:
 
 {"mode": "plot", "why": "...", "plot": {"type": "line"|"bar"|"scatter",
@@ -47,13 +47,13 @@ the page:
   "xlabel": "...", "ylabel": "...",
   "series": [{"name": "...", "y": [numbers]}]}}
 
-If the figure is a STRUCTURE -- a hierarchy, a classification, a process with stages --
+If the figure is a STRUCTURE (a hierarchy, a classification, a process with stages),
 give it as a diagram:
 
 {"mode": "mermaid", "why": "...", "mermaid": "flowchart TD\\n  a[\\"x\\"] --> b[\\"y\\"]"}
 
-If the figure is a MACHINE or a physical object -- a turbine, a vessel, a thread, a
-cross-section, a plant layout -- keep the picture:
+If the figure is a MACHINE or a physical object (a turbine, a vessel, a thread, a
+cross-section, a plant layout), keep the picture:
 
 {"mode": "keep", "why": "..."}
 

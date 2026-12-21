@@ -18,10 +18,11 @@ export function readLocal(): SavedLayout | null {
     const parsed = JSON.parse(raw) as SavedLayout;
     if (parsed?.version !== 4 || !parsed.layout) return null;
     return parsed;
-  } catch {
+  } catch (error) {
     localStorage.removeItem(KEY);
-    return null;
+    void error;
   }
+  return null;
 }
 
 export function writeLocal(api: DockviewApi): number {
@@ -31,8 +32,9 @@ export function writeLocal(api: DockviewApi): number {
       KEY,
       JSON.stringify({ version: 4, layout: api.toJSON(), saved_at } satisfies SavedLayout)
     );
-  } catch {
+  } catch (error) {
     /* a full quota must not break the drag that filled it */
+    void error;
   }
   return saved_at;
 }
@@ -71,8 +73,9 @@ export async function syncWithServer(
         body: JSON.stringify({ layout: JSON.stringify(layout), saved_at: localStamp }),
       });
     }
-  } catch {
+  } catch (error) {
     /* offline: the local copy stands, and the next save catches up */
+    void error;
   }
   return null;
 }
@@ -86,7 +89,8 @@ export async function upload(api: DockviewApi, savedAt: number) {
       credentials: "include",
       body: JSON.stringify({ layout: JSON.stringify(api.toJSON()), saved_at: savedAt }),
     });
-  } catch {
+  } catch (error) {
     /* the browser still has it */
+    void error;
   }
 }

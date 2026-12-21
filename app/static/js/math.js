@@ -23,6 +23,7 @@ function render(root) {
       node.dataset.rendered = "1";
     } catch (error) {
       /* Leave the source visible rather than an empty box. */
+      void error;
     }
   }
 }

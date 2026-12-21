@@ -28,6 +28,7 @@ function setSortMode(value) {
     localStorage.setItem(SORT_KEY, value);
   } catch (error) {
     /* a blocked store just means the default order each visit */
+    void error;
   }
 }
 

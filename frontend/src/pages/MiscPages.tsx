@@ -87,7 +87,7 @@ export function ProfilePage() {
         </div>
         <div className="stat">
           <span className="stat__value">
-            {progress?.accuracy == null ? "—" : `${Math.round(progress.accuracy * 100)}%`}
+            {progress?.accuracy == null ? "n/a" : `${Math.round(progress.accuracy * 100)}%`}
           </span>
           <span className="stat__label">First-try accuracy</span>
         </div>

@@ -4,8 +4,8 @@ import { Prose } from "../Prose";
 import { openPanel } from "../workspaceBus";
 
 /* The quiz builder, doing what the server already supports: pick a topic, choose
-   how many questions, and create. The endpoint takes `selections` — topic id to
-   count — which is what "Choose at least one question" was actually complaining
+   how many questions, and create. The endpoint takes `selections` (topic id to
+   count), which is what "Choose at least one question" was actually complaining
    about when this sent an empty array. */
 
 type Subject = {

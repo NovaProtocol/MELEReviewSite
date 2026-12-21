@@ -170,8 +170,9 @@ export function Workspace({
     const save = () => {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(api.toJSON()));
-      } catch {
+      } catch (error) {
         /* a full quota must not break the drag that triggered it */
+        void error;
       }
     };
     const disposable = api.onDidLayoutChange(save);

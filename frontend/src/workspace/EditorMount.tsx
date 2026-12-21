@@ -96,7 +96,7 @@ export function EditorMount({
   onChange?: (markdown: string) => void;
   onReady?: (api: EditorApi | null) => void;
   /** Unique per mounted editor. The markup arrives with a fixed key, and the
-   *  wiring pass skips any key it has already seen — so two panes, or two copies of
+   *  wiring pass skips any key it has already seen: so two panes, or two copies of
    *  one question, left the second editor inert. */
   editorKey?: string;
 }) {
@@ -180,8 +180,8 @@ export function EditorMount({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* An external change — a tool adding its working, or the same question opened in
-     two panes — has to reach the editor. It is seeded once on mount, which is right
+  /* An external change (a tool adding its working, or the same question opened in
+     two panes) has to reach the editor. It is seeded once on mount, which is right
      for the first value and wrong for every later one: without this, "Add to solution"
      updated React state and the editor never noticed, so the button looked broken.
      The comparison is against the editor's own text, so typing does not trigger a

@@ -28,8 +28,9 @@ const CUSTOM: [string, string][] = [
 for (const [name, definition] of CUSTOM) {
   try {
     math.createUnit(name, definition);
-  } catch {
+  } catch (error) {
     /* already defined by an earlier import in the same page */
+    void error;
   }
 }
 
@@ -323,7 +324,7 @@ export function Converter() {
       const result = math.unit(value, from.unit).to(to.unit).toNumber();
       return String(Number(result.toPrecision(12)));
     } catch {
-      return "—";
+      return "n/a";
     }
   }, [left, right, authority]);
 

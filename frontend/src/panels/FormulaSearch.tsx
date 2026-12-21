@@ -6,13 +6,12 @@ import { bootstrap } from "../tools";
 /* The index stores TeX, which is what a reader copies; showing it raw would ask
    them to read the notation instead of the formula. */
 function Tex({ tex }: { tex: string }) {
-  const html = (() => {
-    try {
-      return katex.renderToString(tex, { throwOnError: false, strict: false, displayMode: false });
-    } catch {
-      return null;
-    }
-  })();
+  let html: string | null = null;
+  try {
+    html = katex.renderToString(tex, { throwOnError: false, strict: false, displayMode: false });
+  } catch (error) {
+    void error;
+  }
   if (!html) return <code>{tex}</code>;
   return <span className="formula__tex" dangerouslySetInnerHTML={{ __html: html }} />;
 }

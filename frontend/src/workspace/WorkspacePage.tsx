@@ -329,8 +329,9 @@ export function WorkspacePage() {
           if (!winner) return;
           try {
             event.api.fromJSON(winner.layout as never);
-          } catch {
+          } catch (error) {
             /* a server layout this build cannot read is left for the next save */
+            void error;
           }
         });
         return;

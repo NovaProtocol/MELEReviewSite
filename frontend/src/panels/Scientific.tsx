@@ -4,8 +4,8 @@ import { useSolution } from "../workspace/useSolution";
 
 /* One calculator, three faces.
 
-   The photographed machines — a Casio fx-991ES PLUS, an fx-82ES PLUS, a Canon
-   F-789SGA — differ in printing, not in arithmetic. Sine is sine. So the brain is
+   The photographed machines (a Casio fx-991ES PLUS, an fx-82ES PLUS, a Canon
+   F-789SGA) differ in printing, not in arithmetic. Sine is sine. So the brain is
    the shared engine and a skin only supplies the legend, the accent and the order of
    the keys; switching skin cannot change a result, which is the point.
 
@@ -236,7 +236,7 @@ export function Scientific() {
       "",
       `$$X = ${format(solved.x)}$$`,
       "",
-      `*residual*: ${format(Math.abs(solved.residual))} — close to zero means the root is exact.`,
+      `*residual*: ${format(Math.abs(solved.residual))}, close to zero means the root is exact.`,
     ].join("\n");
   }, [solved, expression]);
 
@@ -302,7 +302,7 @@ export function Scientific() {
                   .join(" ")
               }
               onClick={() => press(key)}
-              title={key.shift ? `${key.label} — SHIFT: ${key.shift}` : key.label}
+              title={key.shift ? `${key.label} (SHIFT: ${key.shift})` : key.label}
             >
               {key.shift && <span className="calc__shift-legend">{key.shift}</span>}
               <span className="calc__legend">{legend}</span>

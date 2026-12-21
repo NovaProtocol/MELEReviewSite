@@ -2,14 +2,14 @@
 
    Every scientific calculator does the same arithmetic; what differs is the legend
    printed on the keys and where the shift button sits. So the brain lives here once
-   — one parser, one angle mode, one solver behind SHIFT-SOLVE — and each skin only
+   (one parser, one angle mode, one solver behind SHIFT-SOLVE) and each skin only
    decides how the keys look and what they are called. Two calculators open side by
    side behave identically because they are the same object.
 
    The solver is the piece that matters for a board exam: you are given an equation
    with one unknown and four printed answers, and the calculator has to find the
    unknown rather than you rearranging by hand. It works numerically, so it does not
-   care whether the unknown can be isolated algebraically — which is exactly the case
+   care whether the unknown can be isolated algebraically: which is exactly the case
    that breaks hand rearrangement. */
 
 export type AngleMode = "DEG" | "RAD";
@@ -201,7 +201,7 @@ export type SolveResult =
 /** SHIFT-SOLVE: the value of `unknown` that makes the expression zero.
 
  *  The same approach the formula solver uses, for the same reason: an exam equation
- *  is often not isolatable — the unknown sits inside a logarithm and outside it too —
+ *  is often not isolatable (the unknown sits inside a logarithm and outside it too),
  *  and a method that cannot return a wrong branch by accident is worth more here than
  *  speed. It walks outwards from the guess, then bisects the bracket it finds.
  */

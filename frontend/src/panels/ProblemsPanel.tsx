@@ -66,7 +66,7 @@ export function QuestionPanel({ questionId }: { questionId: number }) {
   /* No measurement decides the layout.
 
      The previous version read the panel's width in JS and fell back to the *saved*
-     pixel width while the measurement was still 0 — which is one frame, but a frame
+     pixel width while the measurement was still 0: which is one frame, but a frame
      in which a wide saved width took the whole panel and the problem rendered at
      zero. Whether the split fits is a question CSS can answer exactly, at every
      size, without a first frame that guesses. */
@@ -99,7 +99,7 @@ export function QuestionPanel({ questionId }: { questionId: number }) {
 
   if (loading) return <p className="muted pad">Loading question...</p>;
   if (error) {
-    /* A saved panel or an old link can name a question that no longer exists — ids
+    /* A saved panel or an old link can name a question that no longer exists: ids
        changed when staging was re-synced. That is a dead end, so it gets a way out
        instead of the word "not found". */
     const gone = /not found|404/i.test(error);
@@ -303,7 +303,7 @@ function SolutionPane({
      A Save button beside an editor that looks live is a trap: the text is on screen
      and in the shared document, so it reads as saved. It now saves shortly after
      typing stops, and the line says "Saved" when it lands. The switch publishes, so
-     it still saves immediately — that click is a claim about the answer, not an
+     it still saves immediately: that click is a claim about the answer, not an
      edit. */
   const [dirty, setDirty] = useState(false);
   const timer = useRef<number | null>(null);

@@ -546,6 +546,7 @@ function create(root) {
         });
       } catch (error) {
         /* the startup sweep will catch it */
+        void error;
       }
     },
     /* Setting the value while the rich view is open has to update what is shown.
@@ -562,9 +563,10 @@ function create(root) {
         });
         rich.innerHTML = response.html || "<p><br></p>";
         paintMath();
-      } catch {
+      } catch (error) {
         /* The text is in the textarea either way; the preview can be refreshed by
            flipping the mode. */
+        void error;
       }
     },
   };

@@ -1,11 +1,11 @@
--- Taxonomy seed.
---
--- Run once at startup by app/bootstrap.py. Every statement is guarded with
--- NOT EXISTS, so re-running adds nothing and an administrator's rename or
--- reorder is never overwritten.
---
--- The file must stay portable: it is executed against MySQL 8.4 in the stack and
--- against SQLite in the test suite. One statement per line, terminated by ';'.
+/* Taxonomy seed.
+
+Run once at startup by app/bootstrap.py. Every statement is guarded with
+NOT EXISTS, so re-running adds nothing and an administrator's rename or
+reorder is never overwritten.
+
+The file must stay portable: it is executed against MySQL 8.4 in the stack and
+against SQLite in the test suite. One statement per line, terminated by ';'. */
 
 INSERT INTO subjects (name, display_order) SELECT 'Mathematics', 1 WHERE NOT EXISTS (SELECT 1 FROM subjects WHERE name = 'Mathematics');
 INSERT INTO subjects (name, display_order) SELECT 'Power & Industrial Plant Engineering', 2 WHERE NOT EXISTS (SELECT 1 FROM subjects WHERE name = 'Power & Industrial Plant Engineering');

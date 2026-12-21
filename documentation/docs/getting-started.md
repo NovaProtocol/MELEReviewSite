@@ -108,7 +108,7 @@ mkdocs serve
 you are on plain HTTP. Set `COOKIE_SECURE=false`.
 
 **The library is empty.** The seed did not run. Check the startup log for
-`taxonomy seed missing at` — the container needs `mysql/seed/taxonomy.sql` in the image, and the
+`taxonomy seed missing at`: the container needs `mysql/seed/taxonomy.sql` in the image, and the
 Dockerfile copies `mysql/`.
 
 **The administrator password keeps reverting.** That is intended: `ADMIN_PASS` wins on every boot.

@@ -6,8 +6,8 @@ import { useSolution } from "../workspace/useSolution";
 
    The catalogue is a list of equations with named variables, not pictures: enter the
    ones you know and the solver finds the one you do not. "Add to solution" writes the
-   three lines a reader would otherwise type by hand — the formula, the same formula
-   with the numbers in, and the answer — because retyping LaTeX is the part nobody
+   three lines a reader would otherwise type by hand (the formula, the same formula
+   with the numbers in, and the answer), because retyping LaTeX is the part nobody
    wants to do while working a problem. */
 
 type Variable = { label: string; unit: string; value?: string };
@@ -218,7 +218,7 @@ export function FormulaSolverPanel() {
 }
 
 function round(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "n/a";
   if (value !== 0 && (Math.abs(value) < 1e-4 || Math.abs(value) >= 1e7)) {
     return value.toExponential(4);
   }

@@ -2,7 +2,7 @@
 
    What is enforced is a *constraint*, not a size: a minimum and a maximum equal to
    the remembered width. Constraints are the one thing dockview's grid honours for a
-   track it shares, and they are safe to re-apply — setting a size instead fires a
+   track it shares, and they are safe to re-apply: setting a size instead fires a
    layout change that re-enters this function, which locked the page.
 
    A drag is the only thing allowed to change the width: pointer-down lifts the
@@ -25,16 +25,18 @@ const KEY = "mele.column-widths.v1";
 function load(): Record<string, number> {
   try {
     return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, number>;
-  } catch {
-    return {};
+  } catch (error) {
+    void error;
   }
+  return {};
 }
 
 function store(widths: Record<string, number>) {
   try {
     localStorage.setItem(KEY, JSON.stringify(widths));
-  } catch {
+  } catch (error) {
     /* a full quota must not break the drag that filled it */
+    void error;
   }
 }
 
@@ -96,7 +98,7 @@ export function enforce(api: DockviewApi) {
 
     /* Pinned: equal minimum and maximum. The ceiling is what makes an opening panel
        take its space from the workspace instead of from here. It also blocks a drag,
-       which is why the drag path lifts it — see trackSashes. */
+       which is why the drag path lifts it: see trackSashes. */
     group.api.setConstraints({ minimumWidth: wanted, maximumWidth: wanted });
     reserved += wanted;
   }
@@ -122,8 +124,8 @@ export function enforce(api: DockviewApi) {
    The pin is a floor equal to the remembered width, so leaving it in place during a
    drag meant the sash could only ever make a column wider: the floor was the current
    width, and the column could never return to being narrow. The floor drops to a
-   small constant for the duration of the drag — enough that the column cannot vanish
-   — and goes back to the new width on release. */
+   small constant for the duration of the drag, enough that the column cannot vanish,
+   and goes back to the new width on release. */
 const FLOOR = 120;
 const WORKSPACE_FLOOR = 320;
 

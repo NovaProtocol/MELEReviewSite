@@ -7,13 +7,13 @@ gather those together.
 
 Search is deliberately not one query. There are three different questions:
 
-- ``search_questions`` — a text match across the statement and choices, with
+- ``search_questions``: a text match across the statement and choices, with
   optional tag and taxonomy filters. Used by the member search page and the admin
   list, which differ only in whether deleted and hidden rows are included.
-- ``tag_suggestions`` — which tags look like the words that were typed, so a
+- ``tag_suggestions``: which tags look like the words that were typed, so a
   search for "rankine" can point at the `rankine` tag instead of only matching
   question bodies.
-- ``facet_counts`` — how many questions each tag has, for the browse list.
+- ``facet_counts``: how many questions each tag has, for the browse list.
 
 Names are normalised on write (lowercase, spaces and punctuation collapsed to a
 hyphen) so `Differential Equation`, `differential equation` and

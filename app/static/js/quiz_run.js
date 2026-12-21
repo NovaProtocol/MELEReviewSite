@@ -98,7 +98,7 @@ function showScorecard(first) {
   const host = $("landing-score");
   host.hidden = false;
   host.innerHTML =
-    `<span class="quiz-scorecard__score">${first.submitted ? `${num(first.score)}%` : "—"}</span>` +
+    `<span class="quiz-scorecard__score">${first.submitted ? `${num(first.score)}%` : "n/a"}</span>` +
     `<span class="quiz-scorecard__meta">` +
     (first.submitted
       ? `${num(first.correct)} of ${num(first.total)} correct · ${clock(num(first.duration_seconds))}`
@@ -144,8 +144,8 @@ function renderSubmissions(rows) {
     tr.innerHTML =
       `<td><a href="/users/${row.user_uid}">${row.user}</a></td>` +
       `<td>${row.is_first_take ? "first" : "practice"}</td>` +
-      `<td>${row.score === null ? "—" : `${row.score}%`}</td>` +
-      `<td>${row.duration_seconds === null ? "—" : clock(row.duration_seconds)}</td>` +
+      `<td>${row.score === null ? "n/a" : `${row.score}%`}</td>` +
+      `<td>${row.duration_seconds === null ? "n/a" : clock(row.duration_seconds)}</td>` +
       `<td>${row.submitted ? "submitted" : "in progress"}</td>`;
     body.appendChild(tr);
   }
@@ -276,6 +276,7 @@ function queueProgress() {
       });
     } catch (error) {
       /* a dropped save is retried on the next answer, and submit sends everything */
+      void error;
     }
   }, 600);
 }
@@ -369,7 +370,7 @@ function showResult(result, forced) {
   $("result-time").textContent = clock(num(result.duration_seconds));
   $("result-average").textContent = result.total
     ? clock(num(result.duration_seconds) / num(result.total))
-    : "—";
+    : "n/a";
   $("result-answered").textContent = `${num(result.total)} of ${state.questions.length}`;
   $("result-practice").hidden = state.practice || Boolean(state.quiz.locked);
 
@@ -384,7 +385,7 @@ function showResult(result, forced) {
     row.innerHTML =
       `<span class="review-row__mark">${right ? "✓" : "✕"}</span>` +
       `<span class="review-row__body">${question.preview || question.body.slice(0, 140)}</span>` +
-      `<span class="review-row__answer">you ${chosen || "—"}` +
+      `<span class="review-row__answer">you ${chosen || "n/a"}` +
       (entry && entry.correct_choice ? ` · key ${entry.correct_choice}` : "") +
       `</span>` +
       `<a class="review-row__link" href="/library/${question.topic_id}/${question.id}">Open</a>`;

@@ -6,8 +6,8 @@
 
    Which problem that is cannot be guessed from "whatever is open": two questions can
    be open side by side, and appending to both would put one reader's working into two
-   drafts. So each solution pane announces itself when it is clicked, and that pane —
-   the last one touched — is the one that receives. With nothing open there is no
+   drafts. So each solution pane announces itself when it is clicked, and that pane
+   (the last one touched) is the one that receives. With nothing open there is no
    target, and the tool says so instead of reporting success into a void. */
 
 type Target = { id: number; append: (markdown: string) => void };
@@ -39,7 +39,7 @@ export type AppendResult = { ok: true } | { ok: false; reason: string };
 export function appendToSolution(markdown: string): AppendResult {
   const target = activeId === null ? null : targets.get(activeId);
   if (!target) {
-    return { ok: false, reason: "Open a problem first — there is nothing to add to." };
+    return { ok: false, reason: "Open a problem first: there is nothing to add to." };
   }
   target.append(markdown);
   return { ok: true };

@@ -281,7 +281,7 @@ function AirTab() {
             onClick={() =>
               appendToSolution(
                 [
-                  `**Moist air** — ${result.dry_bulb_c} °C dry bulb, ${result.relative_humidity_pct}% RH`,
+                  `**Moist air**: ${result.dry_bulb_c} °C dry bulb, ${result.relative_humidity_pct}% RH`,
                   "",
                   `$$W = ${result.humidity_ratio_g_per_kg}\\ \\mathrm{g/kg_{dry\\ air}}$$`,
                   "",
@@ -302,7 +302,7 @@ function AirTab() {
 
 function number(value: unknown): string {
   if (typeof value !== "number") return String(value ?? "");
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "n/a";
   if (value !== 0 && (Math.abs(value) < 1e-4 || Math.abs(value) >= 1e5)) {
     return value.toExponential(3);
   }

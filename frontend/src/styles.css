@@ -286,7 +286,7 @@ select, input {
 
    As a page that was implicit: the body scrolled. As a workspace panel there is no body
    to scroll, and a .doc with no height simply overflowed its panel and could not be
-   scrolled at all — the add-a-question form ran off the bottom and stopped. */
+   scrolled at all: the add-a-question form ran off the bottom and stopped. */
 .doc {
   max-width: 78rem; margin: 0 auto; padding: 1.4rem 1.6rem 4rem;
   height: 100%; min-height: 0; overflow-y: auto;
@@ -1057,7 +1057,7 @@ select, input {
 /* ---------- calculator ----------
    Drawn as the object it is, because the point is to learn the machine: a reader who
    has only used the app has to find SHIFT, then SOLVE, on the same keypad a real
-   fx-991 puts them on. The body colours are the calculator's own, not the theme's —
+   fx-991 puts them on. The body colours are the calculator's own, not the theme's:
    a plastic case does not change with dark mode. */
 .calc { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.55rem; height: 100%; min-height: 0; overflow-y: auto; }
 .calc__body {

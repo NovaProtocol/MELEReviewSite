@@ -422,8 +422,8 @@ def _quality_of(
 ) -> float | None:
     """The dryness fraction, for a state inside the dome.
 
-    Read from (P, h), not (P, T). Inside the dome every state shares one temperature —
-    the saturation temperature — so asking the library for the quality at (P, T) returns
+    Read from (P, h), not (P, T). Inside the dome every state shares one temperature
+    (the saturation temperature), so asking the library for the quality at (P, T) returns
     -1 for every wet state, which is how a turbine exhaust at x = 0.72 was being shown as
     plain "saturated" with no quality at all. Enthalpy is what distinguishes points on
     the same isotherm.

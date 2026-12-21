@@ -7,7 +7,7 @@
 const API = "/api/tools/steam";
 
 function num(value, digits) {
-  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
+  if (value === null || value === undefined || !Number.isFinite(value)) return "n/a";
   const size = Math.abs(value);
   if (size !== 0 && (size < 0.001 || size >= 10000)) return value.toExponential(3);
   let text = value.toFixed(digits === undefined ? 4 : digits);

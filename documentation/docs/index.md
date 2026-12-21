@@ -50,16 +50,16 @@ Two named volumes: `mysql_data` and `uploads_data` (mounted at `/app/uploads`).
 
 ## Reading order
 
-1. [Getting Started](getting-started.md) — run it, sign in, invite someone.
-2. [Architecture](architecture.md) — one app, one proxy, one database.
-3. [Accounts and Invitations](accounts-and-invitations.md) — the chain, the cascade, the copy.
-4. [Permissions](permissions.md) — the bits and what each one grants.
-5. [Moderation](moderation.md) — hide, restore, ban, revoke.
-6. [Questions and Solutions](questions.md) — the content model, attempts and the upload path.
-7. [Member Metrics](metrics.md) — the counters and the two rates.
-8. [Search and Tags](search-and-tags.md) — finding a question, and tags that cross the tree.
-9. [Quiz Mode](quiz.md) — building a paper, the code that carries it, and how it is scored.
-9. [Study Tools](tools.md) — the rail and the solver.
-10. [Caching](caching.md) — what may be stored and for how long.
-11. [API](api/index.md) — the JSON surface.
-12. [Docker Infrastructure](docker/index.md) — the stack in detail.
+1. [Getting Started](getting-started.md): run it, sign in, invite someone.
+2. [Architecture](architecture.md): one app, one proxy, one database.
+3. [Accounts and Invitations](accounts-and-invitations.md): the chain, the cascade, the copy.
+4. [Permissions](permissions.md): the bits and what each one grants.
+5. [Moderation](moderation.md): hide, restore, ban, revoke.
+6. [Questions and Solutions](questions.md): the content model, attempts and the upload path.
+7. [Member Metrics](metrics.md): the counters and the two rates.
+8. [Search and Tags](search-and-tags.md): finding a question, and tags that cross the tree.
+9. [Quiz Mode](quiz.md): building a paper, the code that carries it, and how it is scored.
+9. [Study Tools](tools.md): the rail and the solver.
+10. [Caching](caching.md): what may be stored and for how long.
+11. [API](api/index.md): the JSON surface.
+12. [Docker Infrastructure](docker/index.md): the stack in detail.

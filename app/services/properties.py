@@ -89,7 +89,7 @@ def _dew_point(vapour_pa: float) -> float:
 def _wet_bulb(dry_bulb_c: float, ratio: float, pressure_kpa: float, dew_point: float) -> float:
     """Adiabatic saturation temperature.
 
-    ASHRAE's relation — the moisture in the air equals the moisture picked up by
+    ASHRAE's relation: the moisture in the air equals the moisture picked up by
     saturating it at the wet-bulb temperature:
 
         W = ((2501 - 2.326·Twb)·Ws(Twb) - 1.006·(Tdb - Twb))

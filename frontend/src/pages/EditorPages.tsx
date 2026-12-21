@@ -264,7 +264,7 @@ export function QuestionEditor({ questionId, onDone }: QuestionEditorProps) {
 
 /* Editing one of a topic's two resource sheets.
 
-   The sheet is long — some run to tens of thousands of characters — so the editor is
+   The sheet is long (some run to tens of thousands of characters) so the editor is
    mounted at full height and the page scrolls as a document. Saving is explicit here
    because a resource is not a draft: an accidental half-edit should not publish. */
 export type ResourceEditorProps = { topicId: number; kind: string };

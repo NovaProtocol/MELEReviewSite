@@ -32,8 +32,9 @@ function hydrate(root: HTMLElement) {
         trust: false,
         displayMode: node.classList.contains("math-display"),
       });
-    } catch {
+    } catch (error) {
       /* a formula that will not typeset stays as its source, which is readable */
+      void error;
     }
   }
 }

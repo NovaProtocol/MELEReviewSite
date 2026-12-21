@@ -1,4 +1,4 @@
-# 0001 — Secrets, forms, and the administrator password
+# 0001: Secrets, forms, and the administrator password
 
 Status: accepted (2026-11-17)
 

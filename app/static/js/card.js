@@ -253,11 +253,12 @@ function body(question, options) {
       paintStrikes();
     } catch (error) {
       /* offline is not worth a dialog: the next click tries again */
+      void error;
     }
   }
 
   // Crossing a choice out is part of answering, so a card that cannot be answered
-  // -- a list card, or a question already solved -- does not offer it, and does not
+  // (a list card, or a question already solved) does not offer it, and does not
   // hover a hint either.
   if (options.strikes) {
     for (const button of buttons) {

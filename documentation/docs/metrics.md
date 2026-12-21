@@ -31,7 +31,7 @@ Both are shown, since neither is meaningful alone.
 
 `app/services/metrics.py` owns them. **Nothing increments them.** Every change that could move a
 number calls `refresh_user` or `refresh_many`, which recomputes from the attempt rows with one
-aggregate. That is more work than a counter bump and it cannot drift — which matters because
+aggregate. That is more work than a counter bump and it cannot drift, which matters because
 editing a question deletes attempt rows in bulk, and a decrement would have to be exactly right about
 how many.
 
@@ -51,10 +51,10 @@ that recorded two solved questions and expected 2.
 
 ## Where they appear
 
-- `/users/<username>` — the full set, public to signed-in members, with the definition of the capped
+- `/users/<username>`: the full set, public to signed-in members, with the definition of the capped
   average underneath.
-- `/profile` — questions, answered, favourites, plus a link to the full page.
-- `/library` — answered and overall rate in the header.
+- `/profile`: questions, answered, favourites, plus a link to the full page.
+- `/library`: answered and overall rate in the header.
 
 ## The user page
 
@@ -85,7 +85,7 @@ Topics with no attempts are left out. A row reading "0 of 0" says nothing, and t
 page is about what has been tried.
 
 The breakdown is **public by default**. The account page has a switch,
-`users.progress_private`, which hides it from everyone but its owner — including
+`users.progress_private`, which hides it from everyone but its owner: including
 the administrator, who sees the same page a member does. It is stored as
 `progress_private` rather than `progress_public` so a newly added boolean column
 backfills to the public state.

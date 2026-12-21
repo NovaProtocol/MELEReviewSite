@@ -326,7 +326,7 @@ def main() -> int:
             where = f"pages {first}-{max(pages_used) - offset}"
         else:
             where = "page range unknown"
-        reference = "*Prime's Mechanical Engineering Pocket Reference Manual* — " + where
+        reference = "*Prime's Mechanical Engineering Pocket Reference Manual*: " + where
         (out / f"{topic_id:02d}-{normalise(topic_name).replace(' ', '-')}-reference.md").write_text(
             reference + "\n"
         )

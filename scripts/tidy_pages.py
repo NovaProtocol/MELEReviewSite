@@ -19,7 +19,7 @@ from pathlib import Path
 MARKS = "☑✔✓❖◆◇▪▫■◼□◾📖📝🖉✎✏➤►▶•●○◦"
 MARK_LINE = re.compile(rf"^\s*[{MARKS}]+\s*")
 MARK_ANY = re.compile(rf"[{MARKS}]\ufe0f?\s*")
-MARKER_LINE = re.compile(r"^\s*\*—\s*pdf page .*?—\*\s*$")
+MARKER_LINE = re.compile(r"^\s*\*\u2014\s*pdf page .*?\u2014\*\s*$")
 HEADER_LINE = re.compile(r"^\s*(CHAPTER|PAGE):.*$", re.I)
 HEADING = re.compile(r"^(#{1,6})\s*(.*)$")
 # The figure pass left the transcriber's label list behind: once the figure is

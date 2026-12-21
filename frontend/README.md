@@ -13,14 +13,14 @@ does not need Node on the machine.
 
 ## Shape
 
-- `src/App.tsx` — header, activity bar, and the spawn requests.
-- `src/Workspace.tsx` — dockview setup, layout persistence, and the stacked layout
+- `src/App.tsx`: header, activity bar, and the spawn requests.
+- `src/Workspace.tsx`: dockview setup, layout persistence, and the stacked layout
   used below 900px.
-- `src/panels/` — the tools. `Scientific`, `Converter` and `FormulaSearch` are
+- `src/panels/`: the tools. `Scientific`, `Converter` and `FormulaSearch` are
   native; specialist calculators are frames of their existing pages, so they stay
   isolated and cannot corrupt each other's state.
-- `src/tools.ts` — the bootstrap payload the server renders into the page: viewer,
-  specialist catalogue, endpoints.
+- `src/tools.ts`: the bootstrap payload the server renders into the page (viewer,
+  specialist catalogue, endpoints).
 
 ## Adding a tool
 

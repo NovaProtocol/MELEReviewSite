@@ -202,8 +202,8 @@ because links to the old addresses exist outside the app.
 
 A topic carries two prose panels beside its questions:
 
-- **Resources** — study material: notes, worked steps, formulas.
-- **Reference** — the sheet you keep open while answering: formulas, constants, tables.
+- **Resources**: study material, notes, worked steps, formulas.
+- **Reference**: the sheet you keep open while answering, with formulas, constants and tables.
 
 Both are Markdown (the same renderer as a question, formulas included) and both are
 optional; an empty panel shows a placeholder that says what belongs there. They are

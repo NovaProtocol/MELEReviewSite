@@ -35,7 +35,7 @@ The account routes name their target: `PUT /api/users/<uid>/username`, and the s
 `bio`, `password` and `avatar`. A member may only name themselves; the system administrator may
 name anyone, which is what lets them correct an address, rename an account, or set a password
 without knowing the old one. That last case is the only one where the current password is not
-asked, and only ever for somebody else — an administrator editing their own account still proves it.
+asked, and only ever for somebody else: an administrator editing their own account still proves it.
 
 A banned or revoked member's page stays open to an administrator, because that is the account they
 have to repair. Everyone else still gets a 404.
