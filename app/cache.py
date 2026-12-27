@@ -1,7 +1,7 @@
 """The middleware the app registers.
 
-The implementation is `cache_policy.py` at the repo root, because the documentation
-image needs the same class and a second copy of it drifted from this one.
+The implementation lives in `cache_policy.py` at the repo root, outside the app
+package, so tests can import it without booting the app.
 """
 
 from cache_policy import APP as APP_POLICY

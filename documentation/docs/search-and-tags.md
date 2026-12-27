@@ -36,27 +36,29 @@ Tags are:
 
 ## Member search
 
-`/search`. Deliberately **not live**: it runs on submit. A live search would hit
-the database on every keystroke for every reader, and a review site has many more
-readers than writers. The admin list next door is live for the opposite reason.
+`/search`. The workspace search page queries `/api/search` as the keyword reaches
+two characters. The API also accepts `tags`, `subject`, `topic` and `limit`
+parameters for callers that want the narrower query. The keyword matches the
+statement, every choice and the explanation.
 
-The form offers a keyword box, a subject dropdown and a tag checkbox fieldset. The
-keyword matches the statement, every choice and the explanation.
+The response never includes a correct answer. Results link into the workspace
+question panel.
 
 ### The tag hint
 
-When a keyword also looks like a tag, the results carry a suggestion above them:
-
-> There is a tag matching that word. Consider using tags instead: **rankine**
-
-Each suggestion links to `/search?tags=<name>`, so the hint is one click from the
-narrower result rather than advice. The hint only appears for tags that at least
-one live question carries, so it never sends anyone to an empty list.
+When a keyword also looks like a tag, `/api/search` returns `suggested_tags` for
+that query. The server only suggests tags that at least one live question
+carries, so a suggestion does not lead to an empty list.
 
 ## Admin question list
 
-`/admin`, Questions tab. This one *is* live, with a 250 ms debounce and a
-request-generation guard so a slow early response cannot overwrite a later one.
+`/api/admin/questions` backs the administrator question list and is live. The
+filter and sort parameters are applied by the server:
+
+| Parameter | Values |
+|---|---|
+| `filter` | `all`, `active`, `negative`, `hidden`, `deleted`, `unsolved` |
+| `sort` | `newest`, `attempts`, `tries`, `solve_rate`, `score` |
 
 | Control | Effect |
 |---|---|

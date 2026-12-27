@@ -5,8 +5,8 @@ instead of an aggregate over every attempt.
 
 | Column | Meaning |
 |---|---|
-| `metric_questions` | questions they wrote, hidden ones included |
-| `metric_answered` | questions they have at least one attempt on |
+| `metric_questions` | questions they wrote, hidden ones included, deleted ones excluded |
+| `metric_answered` | questions they have at least one attempt on, deleted ones excluded |
 | `metric_first_correct` | of those, how many were right on the first selection |
 | `metric_solved` | of those, how many have been answered correctly at all |
 | `metric_attempts` | sum of `min(attempts, 4)` over answered questions |
@@ -51,24 +51,25 @@ that recorded two solved questions and expected 2.
 
 ## Where they appear
 
-- `/users/<username>`: the full set, public to signed-in members, with the definition of the capped
-  average underneath.
-- `/profile`: questions, answered, favourites, plus a link to the full page.
-- `/library`: answered and overall rate in the header.
+- `/me`: the profile page shows questions answered, solved, first-try accuracy and the per-subject
+  progress from `/api/auth/me`.
+- `/api/users/{uid}`: the member payload includes progress and, when the member allows it, the
+  topic breakdown.
+- `/app`: the workspace library shows per-subject and per-topic question counts.
 
-## The user page
+## The member page
 
-`/users/<username>` resolves by username **or** by uid. Everything in the interface links by uid,
-because that survives a username change; the username form works for a hand-typed or bookmarked URL.
+`/users/<username>` accepts a username or uid. The interface links by uid where possible, because a
+username can change. The edit page lives at `/users/<username>/edit`.
 
 | Viewer | What the page offers |
 |---|---|
-| The member themselves | the metrics, plus "Edit your profile" |
-| Any other active member | the metrics, read-only |
-| A banned or revoked member | `404`: their numbers are not public once access is gone |
+| The member themselves | their profile, plus the edit link to account controls |
+| Any other active member | the profile read-only |
+| A banned or revoked member | `404`: their page is not public once access is gone |
 
-You reach it from three places, all of them the same link: the author's name on a question card, the
-avatar beside it, and your own chip in the navbar.
+You reach the member page from the author's name on a question card, the avatar beside it, and your
+own chip in the top bar.
 
 
 ## Topic breakdown

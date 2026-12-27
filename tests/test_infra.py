@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import yaml
@@ -49,11 +50,30 @@ def test_caddy_caches_static_with_the_replace_form():
     assert "reverse_proxy melereview_main:7061" in static_block
 
 
-def test_caddy_serves_health_and_documentation():
+def test_caddy_serves_health_and_no_documentation_site():
     source = Path("caddy/Caddyfile").read_text()
     assert "handle /health" in source
-    assert "handle_path /documentation/*" in source
-    assert "reverse_proxy melereview_documentation:8005" in source
+    assert "/documentation" not in source
+
+
+def test_compose_has_no_documentation_service():
+    data = yaml.safe_load(Path("compose.yaml").read_text())
+    assert not any("documentation" in name for name in data["services"])
+    assert set(data["services"]) == {"melereview_main", "caddy", "mysql-db"}
+
+
+def test_templates_load_assets_from_local_static_only():
+    for path in (
+        "app/templates/_shell/base.html",
+        "app/templates/app_shell.html",
+        "app/templates/tools/_embed.html",
+    ):
+        source = Path(path).read_text()
+        urls = re.findall(r"https?://\S+", source)
+        assert all(
+            url.startswith("http://www.w3.org/") or "github.com/NovaProtocol" in url for url in urls
+        ), (path, urls)
+        assert "/static/vendor/" in source, path
 
 
 def test_dockerfile_runs_non_root_and_builds_deps_first():

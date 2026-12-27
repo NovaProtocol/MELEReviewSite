@@ -43,24 +43,6 @@ services:
     networks:
       - default
 
-  melereview_documentation:
-    build:
-      context: .
-      dockerfile: documentation/Dockerfile
-    container_name: melereview_documentation
-    restart: unless-stopped
-    expose:
-      - "8005"
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8005/health')"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-    mem_limit: 256m
-    networks:
-      - default
-
   caddy:
     build:
       context: ./caddy

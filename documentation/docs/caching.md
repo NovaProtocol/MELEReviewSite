@@ -1,6 +1,6 @@
 # Caching
 
-One middleware, `app/cache.py`, sets `Cache-Control` on every response. One Caddy rule lengthens the
+One middleware in `cache_policy.py`, imported by `app/cache.py`, sets `Cache-Control` on every response. One Caddy rule lengthens the
 lifespan for `/static/*`.
 
 ## The rule
@@ -61,7 +61,7 @@ Read the headers from the running stack, not the source:
 
 ```bash
 curl -sI http://127.0.0.1:7060/static/css/main.css | grep -i cache-control
-curl -sI http://127.0.0.1:7060/library | grep -i cache-control
+curl -sI http://127.0.0.1:7060/app | grep -i cache-control
 ```
 
 Exactly one `Cache-Control` line should come back for each. Two lines on a static asset means the

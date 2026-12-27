@@ -13,8 +13,9 @@ introduces a new constant and never renumbers an existing bit, so stored masks k
 | 5 | 32 | `MANAGE_TAXONOMY` | add and rename subjects and topics |
 | 6 | 64 | `MANAGE_USERS` | ban, revoke, reactivate, edit grants |
 | 7 | 128 | `MANAGE_INVITES` | revoke any unused code |
+| 8 | 256 | `EDIT_TOPIC_CONTENT` | write a topic's Resources and Reference panels |
 
-`ALL` is `255`. `DEFAULT` is `POST_QUESTION | ANSWER_QUESTION | INVITE` (`7`), which is what a newly
+`ALL` is `511`. `DEFAULT` is `POST_QUESTION | ANSWER_QUESTION | INVITE` (`7`), which is what a newly
 registered member receives.
 
 ## Using a bit
@@ -35,22 +36,24 @@ async def create_question(user: User = Depends(require_permission(permissions.PO
     ...
 ```
 
-`/admin` and everything under `/api/admin` require `is_system_admin`, not a bit. The flag is
-separate on purpose: a permission mask is something the owner edits, and the administrator is
-something the environment creates.
+`/admin` and most routes under `/api/admin` require `is_system_admin`, not a bit. Taxonomy routes
+under `/api/admin` check `MANAGE_TAXONOMY` for the acting account. The flag is separate on purpose:
+a permission mask is something the owner edits, and the administrator is something the environment
+creates.
 
 ## Where each bit is checked
 
 | Bit | Enforced in |
 |---|---|
-| `POST_QUESTION` | `services/library.create_question`, plus the `/questions/new` page |
-| `ANSWER_QUESTION` | `routes/library.upload_solution` |
-| `INVITE` | `services/invites.create_invite`, plus the profile page's invitation panel |
-| `MODERATE` | `services/library.hide_question`, `routes/library.hide_solution`, and the edit path for someone else's question |
+| `POST_QUESTION` | `services/library.create_question`, tag creation and the workspace question editor |
+| `ANSWER_QUESTION` | `services/library.save_solution`, reply creation and the solution editor |
+| `INVITE` | `services/invites.create_invite`, plus the invitation panel on `/users/{uid}/edit` |
+| `MODERATE` | `services/library.hide_question`, `routes/library.hide_solution`, and edits to someone else's question or solution |
 | `VIEW_HIDDEN` | `routes/library` list and detail, which include hidden rows for a holder |
-| `MANAGE_TAXONOMY` | the three taxonomy routes under `/api/admin` |
+| `MANAGE_TAXONOMY` | the four taxonomy routes under `/api/admin` |
 | `MANAGE_USERS` | documented grant, exercised through the administrator page |
 | `MANAGE_INVITES` | documented grant, exercised through the administrator page |
+| `EDIT_TOPIC_CONTENT` | `services/topic_pages.may_edit` and the topic page editor |
 
 The last two are carried by the flag as well, so an administrator who grants them to a moderator
 does not create a second route into `/admin`. The grid in the interface shows every bit and is the
@@ -79,10 +82,3 @@ The system administrator's own mask cannot be edited from the interface: it is r
 every boot from `ADMIN_USER` / `ADMIN_PASS`, so an edit there would not survive a restart and would
 be misleading.
 
-
-## Administrator
-
-`EDIT_TOPIC_CONTENT` is bit 256, labelled **Administrator**. It is the only grant
-that lets a member write a topic's **Resources** and **Reference** panels; the
-system administrator always can. It is not part of `DEFAULT`, so a new member reads
-those panels and cannot change them.

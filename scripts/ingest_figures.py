@@ -8,7 +8,7 @@ is a figure that teaches, not one that matches the scan line for line.
 
     uv run --with pymupdf --with httpx --with matplotlib scripts/ingest_figures.py \
         --pdf book.pdf --pages /tmp/ingest/out/pages --token-file key.md \
-        --base-url https://melereview.projectnova.download --admin-pass '...'
+        --base-url http://127.0.0.1:7060 --admin-pass '...'
 
 Each drawn figure is uploaded through the site's media endpoint, so it lives in the
 `media` table like any other upload, and the fenced block in the page file is

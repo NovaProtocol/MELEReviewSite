@@ -1,7 +1,7 @@
 /* ============================================================
    MELE Review
    ------------------------------------------------------------
-   Design language: flat 2.0 on the fleet's `flat/dark` kit. Colour,
+   Design language: flat 2.0 on the local `flat/dark` kit. Colour,
    typography and the navbar/footer come from the kit and the shared shell;
    this file carries only this app's layout and components, and every value
    resolves through a --ui-* token so the light/dark switch is the kit's.

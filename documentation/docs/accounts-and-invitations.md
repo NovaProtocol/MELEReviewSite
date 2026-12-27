@@ -15,7 +15,7 @@ the ban cascade possible.
 | `password_hash` | `scrypt$n$r$p$salt$hash`, parameters stored so the cost can rise later |
 | `bio` | up to 500 characters |
 | `avatar_path` | relative path inside the upload volume |
-| `permissions` | one integer, eight bits |
+| `permissions` | one integer, nine bits |
 | `is_system_admin` | exactly one account carries this |
 | `status` | `active`, `banned` or `revoked` |
 | `status_reason` | `banned` or `revoked`, for the notice copy |
@@ -28,8 +28,8 @@ Nothing references the username, so a rename does not orphan anything.
 
 ## Editing an account
 
-`/users/<uid>` is the member page and is read-only. Editing lives at `/users/<uid>/edit`, reached by
-a button the server draws for the owner and for the system administrator, and for nobody else.
+`/users/<username>` is the member page. Editing lives at `/users/<username>/edit`, which accepts a
+username, email or uid in the path and allows the owner or the system administrator only.
 
 The account routes name their target: `PUT /api/users/<uid>/username`, and the same for `email`,
 `bio`, `password` and `avatar`. A member may only name themselves; the system administrator may
@@ -77,8 +77,8 @@ A member may hold at most `MAX_OPEN_INVITES` unused codes (default 5). Registrat
 code exists, is unused, is unrevoked, and that the account that minted it is still `active`. A code
 from a banned inviter is refused with a message saying so, rather than silently failing.
 
-Members see their own codes on `/profile`. The administrator sees every code on `/admin`, with who
-minted it and its state, and can cancel any unused one.
+Members see their own codes on the edit page at `/users/<uid>/edit`. The administrator sees every
+code on `/admin`, with who minted it and its state, and can cancel any unused one.
 
 ## The chain, and the two cascades
 

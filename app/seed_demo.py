@@ -58,36 +58,38 @@ WIPE = (
 
 COMPUTATION = [
     (
-        "In **{topic}**, a quantity follows\n\n$$y = {a}x^{{2}} + {b}x + {c}$$\n\n"
-        "Find $y$ when $x = {x}$.",
+        "In **[[topic]]**, a quantity follows\n\n"
+        "$$y = [[a]]x^{2} + [[b]]x + [[c]]$$\n\n"
+        "Find $y$ when $x = [[x]]$.",
         lambda a, b, c, x: a * x * x + b * x + c,
         "y",
     ),
     (
-        "A **{topic}** problem gives $P = {a}\\,\\mathrm{{kW}}$ over $t = {b}\\,\\mathrm{{s}}$.\n\n"
+        "A **[[topic]]** problem gives $P = [[a]]\\,\\mathrm{kW}$ over "
+        "$t = [[b]]\\,\\mathrm{s}$.\n\n"
         "What is the energy transferred, in kJ?",
         lambda a, b, c, x: a * b,
         "E",
     ),
     (
-        "In **{topic}**, the efficiency of a cycle is\n\n"
-        "$$\\eta = \\frac{{W_{{\\mathrm{{out}}}}}}{{Q_{{\\mathrm{{in}}}}}}\\times 100\\%$$\n\n"
-        "with $W_{{\\mathrm{{out}}}} = {a}\\,\\mathrm{{kJ}}$ and "
-        "$Q_{{\\mathrm{{in}}}} = {b}\\,\\mathrm{{kJ}}$. Find $\\eta$.",
+        "In **[[topic]]**, the efficiency of a cycle is\n\n"
+        "$$\\eta = \\frac{W_{\\mathrm{out}}}{Q_{\\mathrm{in}}} \\times 100\\%$$\n\n"
+        "with $W_{\\mathrm{out}} = [[a]]\\,\\mathrm{kJ}$ and "
+        "$Q_{\\mathrm{in}} = [[b]]\\,\\mathrm{kJ}$. Find $\\eta$.",
         lambda a, b, c, x: round(100 * a / b, 1),
         "%",
     ),
     (
-        "The relation in **{topic}** is\n\n"
-        "$$\\frac{{1}}{{R_{{\\mathrm{{eq}}}}}} = \\frac{{1}}{{{a}}} + \\frac{{1}}{{{b}}}$$\n\n"
-        "Find $R_{{\\mathrm{{eq}}}}$, in the same units.",
+        "The relation in **[[topic]]** is\n\n"
+        "$$\\frac{1}{R_{\\mathrm{eq}}} = \\frac{1}{[[a]]} + \\frac{1}{[[b]]}$$\n\n"
+        "Find $R_{\\mathrm{eq}}$, in the same units.",
         lambda a, b, c, x: round(1 / (1 / a + 1 / b), 2),
         "",
     ),
     (
-        "In **{topic}**, a reading scales with the square root of the head:\n\n"
-        "$$v = \\sqrt{{2gh}}$$\n\n"
-        "Take $g = 9.81\\,\\mathrm{{m/s^2}}$ and $h = {a}\\,\\mathrm{{m}}$. Find $v$.",
+        "In **[[topic]]**, a reading scales with the square root of the head:\n\n"
+        "$$v = \\sqrt{2gh}$$\n\n"
+        "Take $g = 9.81\\,\\mathrm{m/s^2}$ and $h = [[a]]\\,\\mathrm{m}$. Find $v$.",
         lambda a, b, c, x: round((2 * 9.81 * a) ** 0.5, 2),
         "m/s",
     ),
@@ -95,12 +97,12 @@ COMPUTATION = [
 
 IDENTIFICATION = [
     (
-        "In **{topic}**, which term names the quantity defined as the rate of doing work?",
+        "In **[[topic]]**, which term names the quantity defined as the rate of doing work?",
         "Power",
         ["Work", "Energy", "Momentum"],
     ),
     (
-        "Which statement is the **{topic}** principle of conservation of energy?",
+        "Which statement is the **[[topic]]** principle of conservation of energy?",
         "Energy is neither created nor destroyed, only converted",
         [
             "Energy always increases in a closed system",
@@ -109,16 +111,22 @@ IDENTIFICATION = [
         ],
     ),
     (
-        "In **{topic}**, the ratio of useful output to input is called the",
+        "In **[[topic]]**, the ratio of useful output to input is called the",
         "Efficiency",
         ["Load factor", "Duty cycle", "Specific speed"],
     ),
     (
-        "Which of these is a **{topic}** intensive property?",
+        "Which of these is a **[[topic]]** intensive property?",
         "Temperature",
         ["Mass", "Volume", "Total enthalpy"],
     ),
 ]
+
+TOKEN = re.compile(r"\[\[(topic|a|b|c|x)\]\]")
+
+
+def _render(template: str, **values: object) -> str:
+    return TOKEN.sub(lambda match: str(values[match.group(1)]), template)
 
 
 def _words(value: str) -> str:
@@ -141,7 +149,7 @@ def _computation(rng: random.Random, topic: str) -> tuple[str, list[str], str, s
         # Efficiency is work out over heat in; an answer above 100% would be a
         # question that teaches the wrong thing.
         a, b = sorted((a, b))
-    body = template.format(topic=topic, a=a, b=b, c=c, x=x)
+    body = _render(template, topic=topic, a=a, b=b, c=c, x=x)
     answer = solver(a, b, c, x)
     correct = f"{answer} {unit}".strip()
 
@@ -157,7 +165,7 @@ def _computation(rng: random.Random, topic: str) -> tuple[str, list[str], str, s
 
 def _identification(rng: random.Random, topic: str) -> tuple[str, list[str], str, str]:
     body, correct, others = rng.choice(IDENTIFICATION)
-    return body.format(topic=topic), [correct, *others], correct, ""
+    return _render(body, topic=topic), [correct, *others], correct, ""
 
 
 def _make(rng: random.Random, topic: str, index: int) -> dict:

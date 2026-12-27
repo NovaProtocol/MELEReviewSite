@@ -13,35 +13,39 @@ export ADMIN_PASS=password
 docker compose up -d --build
 ```
 
-Open `http://127.0.0.1:7060/`. That is the sign-in page, with the subject overview beside it.
+Open `http://127.0.0.1:7060/`. That is the sign-in page. After sign-in the client opens `/app`,
+the workspace with the question bank.
 
 ## First boot
 
-The app does four things at startup, in this order:
+The app does these things at startup, in this order:
 
 1. **Drops retired tables.** If the `users` table does not exist and any of `accounts`,
    `questions`, `solutions`, `tags`, `question_tags` or `question_flags` do, they are dropped with
    foreign key checks off. This runs once and logs the names. It is the reset from the previous
    build of this site.
-2. **Creates and adapts the schema.** Missing tables are created; a missing column on an existing
-   table is added. MySQL runs with `FOREIGN_KEY_CHECKS=0` for that batch.
+2. **Creates and adapts the schema.** Missing tables are created. Missing columns are added, and
+   existing columns are widened or relaxed to match the models. MySQL runs with
+   `FOREIGN_KEY_CHECKS=0` for that batch.
 3. **Seeds the taxonomy.** `mysql/seed/taxonomy.sql` runs statement by statement. Every statement
    is guarded with `NOT EXISTS`, so it never duplicates and it never overwrites a rename you made.
 4. **Reconciles the system administrator.** If no administrator exists, `ADMIN_USER` is claimed or
-   created. Every boot sets the account's permissions to all eight bits and, if `ADMIN_PASS` no
-   longer verifies, replaces the hash.
+   created. Every boot sets the account's permissions to all nine bits and clears any stored
+   password hash; `ADMIN_PASS` stays in the environment and is compared in memory at sign-in.
+5. **Refreshes member metrics** from the attempt rows.
+6. **Sweeps orphan uploads** older than `MEDIA_GRACE_HOURS`.
 
 Read `docker logs melereview_main` if something does not appear: each step logs what it did.
 
 ## Sign in and invite someone
 
-Sign in with `ADMIN_USER` / `ADMIN_PASS`. You land on the library with three subjects and their 58
+Sign in with `ADMIN_USER` / `ADMIN_PASS`. You land on `/app` with three subjects and their 58
 topics.
 
-Go to **Profile**. Your invitations are there: press *Create an invitation* and send the 16-character
-code to whoever you want to add. They open `/register`, paste the code, pick a username, email and
-password, and they are in. Their account records you as the inviter, which is what the ban chain
-follows later.
+Open `/users/<uid>/edit`. Your invitations are there: press *Create an invitation* and send the
+16-character code to whoever you want to add. They open `/register`, paste the code, pick a
+username, email and password, and they are in. Their account records you as the inviter, which is
+what the ban chain follows later.
 
 ## Environment
 
@@ -91,8 +95,9 @@ pytest -q
 ```
 
 The suite runs against SQLite with a temporary upload directory. It covers password hashing, the
-session and CSRF rules, the invite chain and both cascades, permissions, moderation, uploads, the
-page routes, the seeded taxonomy, the cache policy, the tool catalogue and the thermo solver.
+session and CSRF rules, the invite chain and both cascades, permissions, moderation, uploads,
+question and solution routes, quiz and workspace requests, the seeded taxonomy, the cache policy,
+the tool catalogue and the thermo solver.
 
 ## Preview the documentation
 
@@ -102,12 +107,15 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
+The published docs live at https://novaprotocol.github.io/MELEReviewSite/. The app container does
+not serve them.
+
 ## Troubleshooting
 
 **Sign-in appears to work but the session is gone on the next request.** The cookie is `Secure` and
 you are on plain HTTP. Set `COOKIE_SECURE=false`.
 
-**The library is empty.** The seed did not run. Check the startup log for
+**The workspace shows no subjects.** The seed did not run. Check the startup log for
 `taxonomy seed missing at`: the container needs `mysql/seed/taxonomy.sql` in the image, and the
 Dockerfile copies `mysql/`.
 

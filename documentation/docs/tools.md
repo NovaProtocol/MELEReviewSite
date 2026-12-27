@@ -1,11 +1,11 @@
 # Study Tools
 
-The calculators are no longer their own section of the site. They live in a rail on the right of
-every signed-in page, and the rail is searchable.
+The tools live in the React workspace as dockable panels. The server-rendered pages still use a
+searchable rail, and each tool page is also served at `/tools/<slug>` for either shell.
 
 ## The rail
 
-`_shell/base.html` provides the page chrome; `base.html` adds the rail:
+`_shell/base.html` provides the page chrome; `base.html` adds the rail on server-rendered pages:
 
 ```html
 <aside class="tools-rail" id="tools-rail">
@@ -30,8 +30,8 @@ complete without a round trip. Search matches the name, the group and a keyword 
 
 Picking a tool loads `/tools/<slug>` into the iframe. Each tool page is a standalone document that
 extends `tools/_embed.html`: no navbar, no footer, `min-height: 100dvh`, its own stylesheet. That
-keeps the calculator JS, its element ids and Plotly isolated from the app shell. Rewriting six
-calculators to be inline widgets would have changed nothing a member can see.
+keeps the calculator JS, its element ids and Plotly isolated from the page chrome. The workspace
+client embeds the same tools in its own panels.
 
 On a viewport narrower than 1100px the rail becomes a drawer, opened by the **Tools** button in the
 navbar and dismissed with Escape, the backdrop or the close button. Above that width it sits open as
@@ -46,6 +46,7 @@ a column and the main content gives way to it.
 | `fluids` | Pipe flow | Velocity, Reynolds number, friction factor, head loss, pump power |
 | `heat` | Heat transfer | Conduction through a plane wall, convection |
 | `strength` | Strength of materials | Axial stress and strain, centre-loaded beam, shaft torsion |
+| `steam` | Steam and refrigerant tables | Saturation and superheated tables, state lookup, dome charts |
 | `psychro` | Psychrometrics | Dry-bulb and relative humidity, plus mixing two streams |
 | `machine` | Machine elements | Gear ratio, belt drive, power transmission |
 

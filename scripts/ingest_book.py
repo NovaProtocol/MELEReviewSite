@@ -8,7 +8,7 @@ has been transcribed, each chapter is written to the topic whose name matches it
 
     uv run --with pymupdf --with httpx scripts/ingest_book.py \
         --pdf book.pdf --token-file key.md \
-        --base-url https://melereview.projectnova.download \
+        --base-url http://127.0.0.1:7060 \
         --admin-pass '...' --dry-run
 
 Three things this must do or it fails silently:

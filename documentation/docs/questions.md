@@ -97,7 +97,9 @@ appearing broken.
 
 ## The question page
 
-`/library/{topic_id}/{question_id}` is the full view: the same card, then the solutions.
+The full question view opens in the workspace at
+`/app?panel=question&questionId={question_id}&topicId={topic_id}`. Old addresses under
+`/library/{topic_id}/{question_id}` and `/problem-sets/{topic_id}/{question_id}` redirect there.
 
 Opening the page does **not** reveal the solutions. They sit behind one line of text:
 
@@ -167,8 +169,9 @@ solutions  id, question_id, author_user_id, body, image_path, note, is_hidden,
            UNIQUE (question_id, author_user_id)
 ```
 
-`body` is the Markdown. `image_path` and `note` are what a solution used to be, one photograph with a
-caption; those rows still render, and a save replaces them with prose.
+`body` is the Markdown. `image_path` and `note` are legacy columns from the old photograph
+solution; those rows still render, and a save replaces them with prose. The current endpoints are
+`POST /api/questions/{id}/solution` with `{body}` and `PUT /api/solutions/{id}` with `{body}`.
 
 Editing is allowed to the author or to anyone holding `MODERATE`. Deleting a solution deletes the
 uploads only it was using.
@@ -191,12 +194,13 @@ image in a question is.
 
 | Address | What it is |
 |---|---|
-| `/library` | every subject, with its topics |
-| `/library/{topic_id}` | one topic: Resources, Problems, Reference |
-| `/library/{topic_id}/{question_id}` | one question |
+| `/app` | the workspace with the subject and question panels |
+| `/resource/{topic_id}` | the topic's Resources and Reference pages |
+| `/app?panel=question&questionId={id}&topicId={topic}` | one question |
+| `/library/{topic_id}/{question_id}` | old address, redirected to the workspace |
 
-`/topics/...` still works and answers with a 301 to the same path under `/library`,
-because links to the old addresses exist outside the app.
+`/topics/...` still works and answers with a 301 to the same path under `/library`.
+`/problem-sets/...` and `/library/...` are handled by the client router and redirect into `/app`.
 
 ## Topic pages
 

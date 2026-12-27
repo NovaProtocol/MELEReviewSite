@@ -29,10 +29,6 @@
 		reverse_proxy melereview_main:7061
 	}
 
-	handle_path /documentation/* {
-		reverse_proxy melereview_documentation:8005
-	}
-
 	handle {
 		reverse_proxy melereview_main:7061
 	}

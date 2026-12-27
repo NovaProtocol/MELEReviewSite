@@ -1,20 +1,13 @@
-site_name: MELE Review · Documentation
-site_description: Documentation for MELE Review, board-exam reviewer for Philippine Mechanical Engineering licensure exams
+site_name: MELE Review Documentation
+site_description: Documentation for MELE Review, a board-exam reviewer for the Philippine Mechanical Engineering licensure exam
 site_author: MELE Review
-repo_url: https://github.com/NovaProtocol/MELEReviewSite
-repo_name: NovaProtocol/MELEReviewSite
-edit_uri: edit/main/documentation/docs/
-
+site_url: https://novaprotocol.github.io/MELEReviewSite/
 theme:
   name: material
   palette:
     primary: custom
     accent: custom
-  icon:
-    repo: fontawesome/brands/github
-  font:
-    text: Segoe UI
-    code: Cascadia Code
+  font: false
   features:
     - navigation.tabs
     - navigation.sections
@@ -57,7 +50,7 @@ plugins:
   - glightbox
 
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js
+  - assets/mermaid.min.js
 
 nav:
   - Home: index.md
@@ -70,6 +63,7 @@ nav:
   - Questions and Solutions: questions.md
   - Member Metrics: metrics.md
   - Search and Tags: search-and-tags.md
+  - Quiz Mode: quiz.md
   - Study Tools: tools.md
   - Caching: caching.md
   - API Reference:

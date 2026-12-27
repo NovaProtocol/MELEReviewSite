@@ -1,4 +1,4 @@
-/** Tailwind for MELEReviewSite. Palette from the CDN kit (flat/dark). */
+/** Tailwind for MELEReviewSite. Palette from the local flat/dark kit. */
 module.exports = {
   content: ["./app/templates/**/*.html", "./app/static/js/**/*.js"],
   theme: {

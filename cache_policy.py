@@ -1,9 +1,7 @@
-"""One Cache-Control implementation, two policies.
+"""One Cache-Control implementation for the app.
 
-The app and its documentation site had a copy each, and the two had drifted: the app
-says every page is per-visitor, the docs site gives HTML a short public lifespan. That
-difference is data, not a second class. Both images are built from this repo, so each
-Dockerfile copies this file.
+Every page is per-visitor, uploads included, and static assets get a day-long public
+lifespan.
 """
 
 from __future__ import annotations
@@ -39,9 +37,6 @@ class Policy:
 # Every page in this app is per-visitor, uploads included: /media/ is proxied through
 # the app and may be gated, so it can never rest in a shared cache.
 APP = Policy(html="private, no-store", api_prefixes=("/api/", "/media/"))
-
-# A docs page is the same for everyone, so it gets the short HTML lifespan.
-DOCS = Policy(html="private, max-age=300")
 
 _NO_STORE = "no-store"
 _VISITOR_SCOPED = ("private", "no-store")
