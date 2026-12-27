@@ -11,7 +11,7 @@
   "dependencies": {
     "dockview": "^4.5.0",
     "katex": "^0.19.1",
-    "mathjs": "^14.0.0",
+    "mathjs": "^15.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.18.5"
