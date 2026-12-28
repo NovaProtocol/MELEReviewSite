@@ -8,7 +8,7 @@ theme:
     primary: custom
     accent: custom
   font: false
-  favicon: assets/favicon.png
+  favicon: assets/favicon-melereview.png
   icon:
     repo: fontawesome/brands/github
   features:
