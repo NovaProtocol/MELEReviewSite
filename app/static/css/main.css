@@ -1396,6 +1396,22 @@ pre.mermaid svg { display: block; margin: 0 auto; max-width: 100%; height: auto;
 }
 .md-plot svg { display: block; width: 100%; max-width: 34rem; margin: 0 auto; height: auto; }
 .md-plot-error { margin: 0.6rem 0; font-size: 0.78rem; color: var(--ui-danger); }
+.assorted-embed {
+  width: 100%;
+  margin: 0.9rem 0;
+  border: 1px solid var(--ui-outline);
+  border-radius: var(--r);
+  background: var(--ui-surface);
+  overflow: hidden;
+}
+.assorted-embed__frame {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  height: 420px;
+  border: 0;
+  background: transparent;
+}
 
 /* ---------- contents beside the notes ---------- */
 .topic-split.has-toc {

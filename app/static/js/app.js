@@ -208,6 +208,21 @@ function wireTabs() {
 
 document.addEventListener("DOMContentLoaded", wireTabs);
 
+/* Calculator embeds inside prose post their content height. Only the frame that
+   sent the message is resized, and the height is clamped to the page's range. */
+window.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || typeof data !== "object" || data.type !== "assorted-tool:resize") return;
+  const height = Number(data.height);
+  if (!Number.isFinite(height) || height <= 0) return;
+  const clamped = Math.max(120, Math.min(3000, Math.ceil(height)));
+  for (const frame of document.querySelectorAll("iframe[data-assorted-embed]")) {
+    if (frame.contentWindow !== event.source) continue;
+    frame.style.height = `${clamped}px`;
+    break;
+  }
+});
+
 window.MELE_API = { api, apiJson, escapeHtml, signOut, csrf, icon };
 window.MELE_ICON = icon;
 

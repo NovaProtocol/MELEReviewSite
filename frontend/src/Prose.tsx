@@ -1,5 +1,8 @@
 import { useEffect } from "react";
 import katex from "katex";
+import { installAssortedEmbedResize } from "./embedResize";
+
+installAssortedEmbedResize();
 
 /* The server renders prose to HTML and leaves formulas as spans carrying their
    TeX in an attribute. The classic pages hydrate those in place; so does this, and

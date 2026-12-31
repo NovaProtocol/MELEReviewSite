@@ -104,6 +104,31 @@ a test pins it).
 
 Everything comes from CoolProp, which the cycle solver already used.
 
+## Embeds in prose
+
+The calculator at `calculator.projectnova.download` can be embedded in question and topic prose with
+a fenced `assorted-tool` block. The block holds one JSON object with `category`, `slug`, optional
+`inputs`, optional `output` and optional `theme`:
+
+````markdown
+```assorted-tool
+{"category":"conversions","slug":"length","inputs":{"value":{"value":10,"unit":"m"},"from":"m","to":"mm"},"output":["answer","formula"],"theme":"light"}
+```
+````
+
+`category` and `slug` are lower kebab-case. `inputs` maps a name to a number, a string or a
+`{"value": ..., "unit": "..."}` object. `output` is a string or list drawn from `answer`, `formula`,
+`data`, `chart` and `diagram`, defaulting to `["answer"]`. `theme` is `light` or `dark` when present.
+The renderer builds the iframe source on the fixed calculator host with `form=embed`; it does not
+accept a URL from the block. Invalid JSON or schema renders an escaped `p.form-error` paragraph and no
+iframe.
+
+The iframe has class `assorted-embed__frame` inside `div.assorted-embed[data-assorted-embed]`, with a
+readable title and `loading="lazy"`. The React `Prose` component and the classic `app.js` listen for
+`assorted-tool:resize` messages and resize the matching iframe by `contentWindow`, clamped to 120 to
+3000 px. Styles for the wrapper and iframe live in `frontend/src/styles.css` and
+`app/static/css/main.css`.
+
 ## Tests
 
 `tests/test_tools.py` solves every cycle and checks it converges with finite states, asserts the

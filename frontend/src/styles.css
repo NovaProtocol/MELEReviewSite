@@ -1161,6 +1161,24 @@ select, input {
 .props__result dt { font-size: 0.7rem; color: var(--muted); }
 .props__result dd { margin: 0; font: 600 0.74rem var(--ui-font-mono); }
 
+/* ---------- calculator embeds in prose ---------- */
+.assorted-embed {
+  width: 100%;
+  margin: 0.9rem 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius, var(--ui-radius, 8px));
+  background: var(--bg);
+  overflow: hidden;
+}
+.assorted-embed__frame {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+  height: 420px;
+  border: 0;
+  background: transparent;
+}
+
 /* ---------- cycle diagram ---------- */
 .diagram { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.55rem; height: 100%; min-height: 0; overflow-y: auto; }
 .diagram__controls { display: grid; gap: 0.4rem; }

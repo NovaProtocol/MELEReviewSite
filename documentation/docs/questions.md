@@ -250,6 +250,37 @@ superscript, inline code, fenced code, quotes, spoilers (`>!like this!<`), links
 numbered lists, and pipe tables. A link must be `http`, `https` or a site-relative path; anything
 else is dropped rather than rendered.
 
+## Calculator embeds
+
+A fenced `assorted-tool` block holds one JSON object and becomes a safe iframe to the calculator on
+`https://calculator.projectnova.download`. The host is fixed in the renderer; the block never accepts
+a URL.
+
+````markdown
+```assorted-tool
+{"category":"conversions","slug":"length","inputs":{"value":{"value":10,"unit":"m"},"from":"m","to":"mm"},"output":["answer","formula"],"theme":"light"}
+```
+````
+
+| Field | Value |
+|---|---|
+| `category` | Required lower kebab-case tool category, for example `conversions` |
+| `slug` | Required lower kebab-case tool slug, for example `length` |
+| `inputs` | Optional object; each value is a number or string, or `{"value": ..., "unit": "..."}` |
+| `output` | Optional string or list from `answer`, `formula`, `data`, `chart`, `diagram`; default `["answer"]` |
+| `theme` | Optional `light` or `dark` |
+
+The iframe URL has `form=embed` and the selected `output` sections, followed by the inputs and their
+units. The block renders a wrapper `div.assorted-embed[data-assorted-embed]` around an
+`iframe.assorted-embed__frame` with a readable title from the slug and `loading="lazy"`. Invalid JSON,
+an unknown field, a bad category or slug, an unknown output section or theme, or a bad input renders
+an escaped `p.form-error` paragraph in place of the iframe. Every attribute is HTML escaped.
+
+The React `Prose` component and the classic `app.js` listen for `assorted-tool:resize` messages from
+the calculator and set the height of the iframe whose `contentWindow` sent the message, clamped to
+120 to 3000 px. The stylesheet gives the wrapper its border, radius and background, and the iframe
+`width: 100%` with a `220px` minimum height.
+
 ## Formulas
 
 Three ways to write one, all of them LaTeX:

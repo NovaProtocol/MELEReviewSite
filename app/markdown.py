@@ -13,8 +13,10 @@ domain never breaks a stored reference.
 from __future__ import annotations
 
 import html
+import json
+import math
 import re
-from urllib.parse import urlparse
+from urllib.parse import quote, urlencode, urlparse
 
 MEDIA_REF = re.compile(r"!\[[^\]]*\]\(/media/([0-9a-f]{32})\)")
 
@@ -22,6 +24,14 @@ _HEADING = re.compile(r"^(#{1,3})\s+(.*)$")
 _BULLET = re.compile(r"^[-*]\s+(.*)$")
 _NUMBER = re.compile(r"^\d+\.\s+(.*)$")
 _TABLE_DIVIDER = re.compile(r"^\|?[\s:-]+\|[\s:|-]*$")
+
+_CALCULATOR_ORIGIN = "https://calculator.projectnova.download"
+_KEBAB = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_INPUT_NAME = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
+_OUTPUT_SECTIONS = ("answer", "formula", "data", "chart", "diagram")
+_THEMES = {"light", "dark"}
+_RESERVED_INPUTS = {"form", "output", "input", "format", "theme"}
+_ASSORTED_FIELDS = {"category", "slug", "inputs", "output", "theme"}
 
 
 def extract_media_uids(text: str | None) -> list[str]:
@@ -125,6 +135,149 @@ def _inline(text: str) -> str:
     return text
 
 
+def _embed_error(message: str) -> str:
+    return f'<p class="form-error">{html.escape(message)}</p>'
+
+
+def _reject_json_constant(_: str) -> None:
+    raise ValueError("non-finite JSON number")
+
+
+def _valid_scalar(value: object) -> bool:
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return True
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, str):
+        return (
+            bool(value)
+            and len(value) <= 200
+            and all(ord(char) >= 32 and ord(char) != 127 for char in value)
+        )
+    return False
+
+
+def _format_scalar(value: int | float | str) -> str:
+    return str(value)
+
+
+_MISSING = object()
+
+
+def _assorted_embed_inputs(raw: object) -> tuple[list[tuple[str, str]] | None, str | None]:
+    if raw is _MISSING:
+        return [], None
+    if not isinstance(raw, dict):
+        return None, "inputs must be a JSON object"
+    pairs: list[tuple[str, str]] = []
+    for key, value in raw.items():
+        if (
+            not isinstance(key, str)
+            or not _INPUT_NAME.match(key)
+            or key.lower() in _RESERVED_INPUTS
+        ):
+            return None, "input names must be letters, digits or underscores and not reserved"
+        if isinstance(value, dict):
+            if set(value) - {"value", "unit"} or "value" not in value:
+                return None, "inputs must be numbers, strings or {value, unit} objects"
+            scalar = value["value"]
+            if not _valid_scalar(scalar):
+                return None, "inputs must be numbers, strings or {value, unit} objects"
+            pairs.append((key, _format_scalar(scalar)))
+            if "unit" in value:
+                unit = value["unit"]
+                if (
+                    not isinstance(unit, str)
+                    or not unit.strip()
+                    or len(unit) > 40
+                    or any(ord(char) < 32 or ord(char) == 127 for char in unit)
+                ):
+                    return None, "units must be short non-empty strings"
+                pairs.append((f"{key}_unit", unit))
+        elif _valid_scalar(value):
+            pairs.append((key, _format_scalar(value)))
+        else:
+            return None, "inputs must be numbers, strings or {value, unit} objects"
+    return pairs, None
+
+
+def _assorted_embed_outputs(raw: object) -> tuple[list[str] | None, str | None]:
+    if raw is _MISSING:
+        return ["answer"], None
+    outputs = [raw] if isinstance(raw, str) else raw
+    if not isinstance(outputs, list) or not outputs:
+        return None, "output must be one of answer, formula, data, chart, diagram"
+    selected: list[str] = []
+    for item in outputs:
+        if not isinstance(item, str) or item not in _OUTPUT_SECTIONS:
+            return None, "output must be one of answer, formula, data, chart, diagram"
+        if item not in selected:
+            selected.append(item)
+    return selected, None
+
+
+def _readable_slug(slug: str) -> str:
+    words = [word for word in slug.split("-") if word]
+    label = " ".join(words) or "Assorted tool"
+    return label[0].upper() + label[1:]
+
+
+def _assorted_embed(source: str) -> str:
+    """A fenced assorted-tool block becomes a calculator iframe on one fixed host.
+
+    The JSON is data, never markup: every field is checked against an allowlist and
+    every attribute is escaped. A bad block leaves a readable inline error where the
+    iframe would have been.
+    """
+    try:
+        spec = json.loads(source, parse_constant=_reject_json_constant)
+    except (TypeError, ValueError):
+        return _embed_error("assorted-tool: the block is not valid JSON")
+    if not isinstance(spec, dict):
+        return _embed_error("assorted-tool: the block must be a JSON object")
+    if set(spec) - _ASSORTED_FIELDS:
+        return _embed_error("assorted-tool: unknown field")
+
+    category = spec.get("category")
+    slug = spec.get("slug")
+    for name, value in (("category", category), ("slug", slug)):
+        if not isinstance(value, str) or not _KEBAB.fullmatch(value):
+            return _embed_error(f"assorted-tool: {name} must be lower kebab case")
+    assert isinstance(category, str) and isinstance(slug, str)
+
+    inputs, error = _assorted_embed_inputs(spec.get("inputs", _MISSING))
+    if inputs is None or error:
+        return _embed_error(f"assorted-tool: {error}")
+    outputs, error = _assorted_embed_outputs(spec.get("output", _MISSING))
+    if outputs is None or error:
+        return _embed_error(f"assorted-tool: {error}")
+
+    theme: str | None = None
+    if "theme" in spec:
+        raw_theme = spec["theme"]
+        if not isinstance(raw_theme, str) or raw_theme not in _THEMES:
+            return _embed_error("assorted-tool: theme must be light or dark")
+        theme = raw_theme
+
+    params: list[tuple[str, str]] = [("form", "embed"), ("output", ",".join(outputs))]
+    if theme:
+        params.append(("theme", theme))
+    params.extend(inputs)
+    query = urlencode(params, quote_via=quote, safe=",")
+    url = f"{_CALCULATOR_ORIGIN}/{category}/{slug}?{query}"
+    label = html.escape(_readable_slug(slug), quote=True)
+    flag = html.escape(f"{category}/{slug}", quote=True)
+    src = html.escape(url, quote=True)
+    return (
+        f'<div class="assorted-embed" data-assorted-embed="{flag}">'
+        f'<iframe class="assorted-embed__frame" data-assorted-embed="{flag}" '
+        f'src="{src}" title="{label}" loading="lazy"></iframe>'
+        f"</div>"
+    )
+
+
 def _table(lines: list[str]) -> str:
     def cells(row: str) -> list[str]:
         row = row.strip()
@@ -185,6 +338,8 @@ def render(text: str | None) -> str:
                     out.append(f'<figure class="md-plot">{svg}</figure>')
                 else:
                     out.append(f'<p class="md-plot-error">{html.escape(error)}</p>')
+            elif language == "assorted-tool":
+                out.append(_assorted_embed("\n".join(block)))
             else:
                 body = html.escape("\n".join(block), quote=False)
                 out.append(f'<pre class="md-code"><code>{body}</code></pre>')
